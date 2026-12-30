@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="ca" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Gestor de Notes" />
+  <title>Gestor de Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       DESIGN TOKENS: WARM PAPER STUDY JOURNAL
+       ============================================================ */
+    :root {
+      --bg: #f6f3ed;
+      --surface: #fffdf9;
+      --surface-soft: #f1ece2;
+      --surface-hover: #e8e1d4;
+      --border: #e9e2d6;
+      --border-strong: #d6ccbc;
+      --text: #2e2a26;
+      --text-muted: #6f665d;
+      --primary: #5b7f6e;
+      --primary-hover: #4b6b5c;
+      --primary-soft: #e8f0ec;
+      --primary-tx: #345244;
+      --terracotta: #c47a52;
+      --terracotta-soft: #f7ebe4;
+      --header-bg: rgba(246, 243, 237, 0.88);
+      --focus-ring: rgba(91, 127, 110, 0.2);
+
+      /* Role Tokens: Exams (Slate Blue) & Attitude (Warm Amber Cream) */
+      --ex-bg: #eef2f6; --ex-bd: #cbd5df; --ex-fg: #3b5266; --ex-solid: #6a859e;
+      --at-bg: #f8f1e4; --at-bd: #e3d0ad; --at-fg: #7c5c26; --at-solid: #c99d55;
+
+      /* Soft Desaturated Grade Palette (Light Mode) */
+      --g-empty-bg: #f1ece2; --g-empty-bd: #d8cfc0; --g-empty-fg: #6f665d; --g-empty-solid: #b2a799;
+      --g-sus-bg:   #f8e9e8; --g-sus-bd:   #e8c4c2; --g-sus-fg:   #994846; --g-sus-solid:   #cc7c79;
+      --g-suf-bg:   #f9eee3; --g-suf-bd:   #ebcfaf; --g-suf-fg:   #965b29; --g-suf-solid:   #d49561;
+      --g-be-bg:    #f8f1db; --g-be-bd:    #e3d39f; --g-be-fg:    #7d651d; --g-be-solid:    #c7a646;
+      --g-not-bg:   #e4f0ef; --g-not-bd:   #b6d6d3; --g-not-fg:   #2d625d; --g-not-solid:   #5e9b94;
+      --g-exc-bg:   #e5f0e9; --g-exc-bd:   #b5d4c0; --g-exc-fg:   #2f6343; --g-exc-solid:   #5f9c76;
+      --g-imp-bg:   #f5e8ef; --g-imp-bd:   #dfc0d1; --g-imp-fg:   #824064; --g-imp-solid:   #b87097;
+
+      --radius: 18px;
+      --radius-kpi: 14px;
+      --radius-sm: 12px;
+      --shadow: 0 4px 18px rgba(46, 42, 38, 0.045), 0 1px 3px rgba(46, 42, 38, 0.025);
+      --shadow-pop: 0 14px 36px rgba(46, 42, 38, 0.14), 0 2px 8px rgba(46, 42, 38, 0.06);
+      --font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #181614;
+      --surface: #221f1c;
+      --surface-soft: #2b2723;
+      --surface-hover: #36312c;
+      --border: #332e2a;
+      --border-strong: #47403a;
+      --text: #f3eee8;
+      --text-muted: #a99f95;
+      --primary: #7ca390;
+      --primary-hover: #91b5a4;
+      --primary-soft: rgba(124, 163, 144, 0.16);
+      --primary-tx: #c7e0d4;
+      --terracotta: #d48e68;
+      --terracotta-soft: rgba(212, 142, 104, 0.16);
+      --header-bg: rgba(24, 22, 20, 0.88);
+      --focus-ring: rgba(124, 163, 144, 0.26);
+
+      --ex-bg: #222a31; --ex-bd: #394854; --ex-fg: #b2c7d9; --ex-solid: #7895ae;
+      --at-bg: #31291d; --at-bd: #57462d; --at-fg: #e2c590; --at-solid: #c9a15a;
+
+      --g-empty-bg: #2b2723; --g-empty-bd: #423c36; --g-empty-fg: #a99f95; --g-empty-solid: #7a7269;
+      --g-sus-bg:   #3a2322; --g-sus-bd:   #633a39; --g-sus-fg:   #e8aba8; --g-sus-solid:   #cc7e7b;
+      --g-suf-bg:   #3a2a1d; --g-suf-bd:   #66482e; --g-suf-fg:   #ebbf96; --g-suf-solid:   #d49866;
+      --g-be-bg:    #362f1b; --g-be-bd:    #5f5029; --g-be-fg:    #e6d08c; --g-be-solid:    #c7ab54;
+      --g-not-bg:   #1c302e; --g-not-bd:   #315753; --g-not-fg:   #9fd4cf; --g-not-solid:   #63a39c;
+      --g-exc-bg:   #1d3126; --g-exc-bd:   #315441; --g-exc-fg:   #a2d4b5; --g-exc-solid:   #65a37d;
+      --g-imp-bg:   #36212c; --g-imp-bd:   #5e384c; --g-imp-fg:   #e0adc8; --g-imp-solid:   #bd779d;
+
+      --shadow: 0 6px 24px rgba(0, 0, 0, 0.28), 0 1px 4px rgba(0, 0, 0, 0.16);
+      --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%;
+      background: var(--bg); color: var(--text);
+      font-family: var(--font); font-size: 15px; line-height: 1.5;
+      -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .app-wrap { max-width: 1160px; margin: 0 auto; padding: 16px 16px 84px; }
+    @media (min-width: 768px) { .app-wrap { padding: 22px 24px 92px; } }
+    .hidden { display: none !important; }
+
+    /* Unified Pastel Tier Classes */
+    .tier-empty { background: var(--g-empty-bg) !important; border-color: var(--g-empty-bd) !important; color: var(--g-empty-fg) !important; }
+    .tier-sus   { background: var(--g-sus-bg)   !important; border-color: var(--g-sus-bd)   !important; color: var(--g-sus-fg)   !important; }
+    .tier-suf   { background: var(--g-suf-bg)   !important; border-color: var(--g-suf-bd)   !important; color: var(--g-suf-fg)   !important; }
+    .tier-be    { background: var(--g-be-bg)    !important; border-color: var(--g-be-bd)    !important; color: var(--g-be-fg)    !important; }
+    .tier-not   { background: var(--g-not-bg)   !important; border-color: var(--g-not-bd)   !important; color: var(--g-not-fg)   !important; }
+    .tier-exc   { background: var(--g-exc-bg)   !important; border-color: var(--g-exc-bd)   !important; color: var(--g-exc-fg)   !important; }
+    .tier-imp   { background: var(--g-imp-bg)   !important; border-color: var(--g-imp-bd)   !important; color: var(--g-imp-fg)   !important; }
+
+    .role-exam { background: var(--ex-bg) !important; border-color: var(--ex-bd) !important; color: var(--ex-fg) !important; }
+    .role-att  { background: var(--at-bg) !important; border-color: var(--at-bd) !important; color: var(--at-fg) !important; }
+    .role-att-info { background: var(--at-bg) !important; border: 1px dashed var(--at-bd) !important; color: var(--at-fg) !important; }
+
+    .delta-pos { color: var(--g-exc-fg); font-weight: 700; }
+    .delta-neg { color: var(--g-sus-fg); font-weight: 700; }
+
+    /* Banners */
+    .banner {
+      margin: 0 0 14px; padding: 11px 16px; border-radius: var(--radius-sm);
+      font-size: 0.84rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border: 1px solid var(--g-sus-bd); background: var(--g-sus-bg); color: var(--g-sus-fg);
+      box-shadow: var(--shadow);
+    }
+    .banner.warn { border-color: var(--g-suf-bd); background: var(--g-suf-bg); color: var(--g-suf-fg); }
+
+    /* Sticky Frosted Header */
+    .header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--header-bg);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px 8px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+    .header-inner {
+      max-width: 1160px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 13px; color: #ffffff;
+      font-weight: 700; font-size: 0.88rem; letter-spacing: 0.02em;
+      background: linear-gradient(135deg, var(--primary), var(--terracotta));
+      box-shadow: 0 4px 12px rgba(91, 127, 110, 0.24);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 1.06rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
+    .brand-sub { font-size: 0.72rem; color: var(--text-muted); font-weight: 500; margin-top: 1px; }
+
+    .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .hdr-summary {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px;
+      padding: 3px 6px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+
+    /* Navigation Tabs */
+    .tabs-bar {
+      max-width: 1160px; margin: 10px auto 0;
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 3px;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto; min-height: 38px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text-muted); font-family: inherit; font-size: 0.84rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { background: var(--surface-soft); color: var(--text); border-color: var(--border-strong); }
+    .tab-btn.active {
+      background: var(--primary); border-color: var(--primary); color: #ffffff;
+      box-shadow: 0 4px 12px rgba(91, 127, 110, 0.22);
+    }
+
+    /* Legend */
+    .color-legend {
+      max-width: 1160px; margin: 8px auto 0;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+      font-size: 0.72rem; font-weight: 600;
+    }
+    .leg-item {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 9px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text-muted); white-space: nowrap;
+    }
+    .leg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+      font-family: inherit; font-size: 0.82rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 999px; cursor: pointer; min-height: 38px; white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .btn:hover { background: var(--surface-soft); transform: translateY(-0.5px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary {
+      background: var(--primary); border-color: var(--primary); color: #ffffff;
+      box-shadow: 0 3px 10px rgba(91, 127, 110, 0.18);
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-soft { background: var(--primary-soft); border-color: transparent; color: var(--primary-tx); }
+    .btn-soft:hover { background: var(--surface-hover); }
+    .btn-danger { background: var(--g-sus-bg); border-color: var(--g-sus-bd); color: var(--g-sus-fg); }
+    .btn-xs { min-height: 32px; padding: 4px 11px; font-size: 0.76rem; }
+    .btn-icon { width: 32px; height: 32px; min-height: 32px; padding: 0; border-radius: 999px; }
+
+    .input, .select {
+      font-family: inherit; font-size: 14.5px; font-weight: 600;
+      background: var(--surface-soft); color: var(--text);
+      border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+      padding: 6px 11px; min-height: 38px; outline: none; width: 100%;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    @media (max-width: 640px) {
+      .input, .select { font-size: 16px; }
+    }
+    .input:focus, .select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+    .input-num { text-align: center; }
+    .input-invalid { border-color: var(--g-imp-bd) !important; background: var(--g-imp-bg) !important; color: var(--g-imp-fg) !important; }
+    input[type="range"] { accent-color: var(--primary); cursor: pointer; }
+    input[type="checkbox"] { accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer; }
+
+    .badge {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      border: 1px solid var(--border); white-space: nowrap; line-height: 1.3;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .badge-sm { font-size: 0.7rem; padding: 2px 7px; font-weight: 600; }
+
+    /* ============================================================
+       HERO 3-CARD GLOBAL KPI PANEL (Exàmens · Actituds · Final)
+       ============================================================ */
+    .hero-kpi-grid {
+      display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 18px;
+    }
+    @media (min-width: 680px) {
+      .hero-kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .hero-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-kpi); padding: 15px 18px;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 4px;
+      position: relative; overflow: hidden;
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+    .hero-card-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .hero-lbl { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.015em; opacity: 0.9; }
+    .hero-pill {
+      font-size: 0.67rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    html[data-theme="dark"] .hero-pill {
+      background: rgba(0, 0, 0, 0.22); border-color: rgba(255, 255, 255, 0.08);
+    }
+    .hero-val { font-size: 1.95rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
+    .hero-val small { font-size: 0.85rem; font-weight: 600; opacity: 0.75; margin-left: 5px; }
+    .hero-sub { font-size: 0.75rem; font-weight: 500; opacity: 0.86; }
+    .hero-ref { font-size: 0.71rem; font-weight: 600; opacity: 0.78; margin-top: 2px; }
+
+    /* Secondary compact KPI strip */
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    @media (min-width: 720px) { .kpi-grid.cols-4 { grid-template-columns: repeat(4, 1fr); } .kpi-grid.cols-3 { grid-template-columns: repeat(3, 1fr); } }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-kpi);
+      padding: 12px 15px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .kpi-lbl { font-size: 0.71rem; font-weight: 600; color: var(--text-muted); }
+    .kpi-card[class*="tier-"] .kpi-lbl, .kpi-card[class*="role-"] .kpi-lbl { color: inherit; opacity: 0.85; }
+    .kpi-val { font-size: 1.32rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
+    .kpi-sub { font-size: 0.73rem; color: var(--text-muted); font-weight: 500; }
+    .kpi-card[class*="tier-"] .kpi-sub, .kpi-card[class*="role-"] .kpi-sub { color: inherit; opacity: 0.82; }
+
+    /* Section Toolbar */
+    .section-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin: 4px 0 14px;
+    }
+    .section-bar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+    .section-bar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .section-bar-title { font-size: 0.94rem; font-weight: 700; letter-spacing: -0.01em; }
+    .mood-chip {
+      font-size: 0.74rem; font-weight: 600; color: var(--primary-tx);
+      background: var(--primary-soft); padding: 4px 11px; border-radius: 999px;
+    }
+
+    /* Cozy Collapsible Accordions */
+    .acc-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 980px) { .acc-grid.cols-2 { grid-template-columns: repeat(2, 1fr); } }
+
+    .acc {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--g-empty-solid);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      overflow: hidden; margin-bottom: 14px;
+      transition: border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .acc-grid .acc { margin-bottom: 0; }
+    .acc-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 10px;
+      padding: 12px 15px; min-height: 52px;
+      background: var(--surface); cursor: pointer; user-select: none;
+      border-bottom: 1px solid transparent;
+      transition: background-color 0.18s ease, border-color 0.2s ease;
+    }
+    .acc-head:hover { background: var(--surface-soft); }
+    .acc:not(.collapsed) .acc-head { border-bottom-color: var(--border); }
+    .acc-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 160px; }
+    .acc-chev {
+      font-size: 0.85rem; color: var(--text-muted);
+      transition: transform 0.22s ease; display: inline-flex; align-items: center; justify-content: center;
+      width: 16px; height: 16px; flex-shrink: 0;
+    }
+    .acc.collapsed .acc-chev { transform: rotate(-90deg); }
+    .subj-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; background: var(--g-empty-solid); }
+    .acc-title-block { min-width: 0; display: flex; flex-direction: column; }
+    .acc-title { font-size: 0.93rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; line-height: 1.25; }
+    .acc-sub { font-size: 0.69rem; color: var(--text-muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* 3 Mini-Pills inside every Subject Header */
+    .acc-right { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; justify-content: flex-end; }
+    .mini-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; border: 1px solid var(--border);
+      white-space: nowrap; line-height: 1.25;
+    }
+    .mini-pill span.mp-lbl { font-weight: 600; opacity: 0.82; font-size: 0.66rem; }
+    .mini-pill em { font-style: normal; font-size: 0.62rem; font-weight: 700; opacity: 0.82; padding-left: 1px; }
+
+    .acc-body { padding: 14px 15px 15px; }
+    .acc.collapsed .acc-body { display: none; }
+
+    /* Term Subject Input Rows */
+    .item-row {
+      display: grid; grid-template-columns: minmax(120px, 1fr) 52px 86px;
+      gap: 9px; align-items: center; margin-bottom: 8px;
+    }
+    .item-row:last-child { margin-bottom: 0; }
+    .item-lbl { font-size: 0.86rem; font-weight: 600; line-height: 1.25; }
+    .item-lbl small { display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: 500; }
+    .item-w {
+      font-size: 0.7rem; font-weight: 600; text-align: center; padding: 4px 5px;
+      border-radius: 999px; background: var(--surface-soft); color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Subject Expanded 3-Box Summary Strip */
+    .subj-summary-strip {
+      margin-top: 13px; padding: 10px; border-radius: var(--radius-sm);
+      background: var(--surface-soft); border: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    @media (max-width: 440px) {
+      .subj-summary-strip { grid-template-columns: 1fr 1fr; }
+      .subj-sum-box.is-final { grid-column: 1 / -1; }
+    }
+    .subj-sum-box {
+      padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); display: flex; flex-direction: column; gap: 2px;
+    }
+    .subj-sum-box span { font-size: 0.66rem; font-weight: 700; opacity: 0.86; }
+    .subj-sum-box strong { font-size: 1.05rem; font-weight: 700; line-height: 1.2; }
+    .subj-sum-box small { font-size: 0.66rem; font-weight: 500; opacity: 0.82; line-height: 1.2; }
+    .subj-extra-note {
+      margin-top: 8px; font-size: 0.73rem; font-weight: 600; color: var(--text-muted);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 6px 10px; border-radius: 10px; background: var(--surface-soft); border: 1px solid var(--border);
+    }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; min-width: 600px; }
+    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th {
+      font-size: 0.71rem; font-weight: 700; color: var(--text-muted);
+      background: var(--surface-soft); letter-spacing: 0.01em; white-space: nowrap;
+    }
+    th:first-child { border-top-left-radius: 10px; }
+    th:last-child { border-top-right-radius: 10px; }
+    th.col-exam { background: var(--ex-bg); color: var(--ex-fg); }
+    th.col-att  { background: var(--at-bg); color: var(--at-fg); }
+    td.num, th.num { text-align: center; }
+    tbody tr { transition: background-color 0.16s ease; }
+    tbody tr:hover { background: var(--surface-soft); }
+    tfoot tr td {
+      background: var(--surface-soft); border-top: 2px solid var(--border-strong);
+      border-bottom: none; font-weight: 700; padding-top: 11px; padding-bottom: 11px;
+    }
+
+    /* Segmented Controls & Chips */
+    .seg-group {
+      display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 4px;
+      border-radius: 999px; background: var(--surface-soft); border: 1px solid var(--border);
+    }
+    .seg-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      font-family: inherit; font-size: 0.77rem; font-weight: 600;
+      padding: 5px 12px; border-radius: 999px; cursor: pointer; min-height: 30px; white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active { background: var(--surface); color: var(--primary-tx); box-shadow: 0 2px 6px rgba(46, 42, 38, 0.08); }
+
+    .svg-box { width: 100%; overflow-x: auto; }
+    .svg-box svg { display: block; width: 100%; height: auto; max-width: 100%; }
+
+    .detail-strip {
+      margin-top: 10px; padding: 10px 14px; border-radius: var(--radius-sm);
+      background: var(--surface-soft); border: 1px solid var(--border);
+      font-size: 0.8rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .empty-state {
+      padding: 16px; text-align: center; font-size: 0.83rem; color: var(--text-muted);
+      background: var(--surface-soft); border: 1px dashed var(--border-strong); border-radius: var(--radius-sm);
+    }
+    .rank-list { display: flex; flex-direction: column; gap: 7px; }
+    .rank-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; border-radius: var(--radius-sm);
+      background: var(--surface-soft); border: 1px solid var(--border); font-size: 0.82rem;
+    }
+
+    .textarea {
+      width: 100%; min-height: 118px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px; padding: 11px 13px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); background: var(--surface-soft); color: var(--text);
+      resize: vertical; outline: none;
+    }
+    .textarea:focus, .textarea.drag-over {
+      border-color: var(--primary); background: var(--primary-soft);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+    .feedback { font-size: 0.8rem; font-weight: 600; margin-top: 10px; padding: 8px 12px; border-radius: var(--radius-sm); }
+
+    .preset-card {
+      background: var(--primary-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .drop-zone {
+      border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm);
+      padding: 12px; background: var(--surface-soft); text-align: center;
+      font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .drop-zone.drag-over { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-tx); }
+
+    .bar-track {
+      position: relative; height: 11px; border-radius: 999px;
+      background: var(--surface-soft); border: 1px solid var(--border); overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+    /* Modal & Toast & Tooltip */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(46, 42, 38, 0.38);
+      -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      width: 100%; max-width: 420px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 22px; padding: 22px;
+      box-shadow: var(--shadow-pop);
+    }
+    .tooltip {
+      position: fixed; z-index: 140; pointer-events: none;
+      background: var(--surface); color: var(--text);
+      font-size: 0.78rem; font-weight: 600; padding: 8px 12px;
+      border-radius: 12px; box-shadow: var(--shadow-pop);
+      border: 1.5px solid var(--border-strong); max-width: 240px; line-height: 1.38;
+    }
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+      z-index: 160; display: flex; align-items: center; gap: 12px;
+      padding: 10px 16px; border-radius: 999px;
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border-strong); box-shadow: var(--shadow-pop);
+      font-size: 0.82rem; font-weight: 600; max-width: calc(100vw - 28px);
+      animation: toastUp 0.22s ease;
+    }
+    @keyframes toastUp {
+      from { opacity: 0; transform: translate(-50%, 10px); }
+      to   { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">GN</div>
+        <div>
+          <h1>Gestor de Notes</h1>
+          <div class="brand-sub">El teu espai tranquil · 10 assignatures · 25% / 30% / 45% · Guardat local</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="hdr-summary" aria-label="Resum global en viu">
+          <span id="hdr-exam-badge" class="badge badge-sm role-exam" title="Nota global d'exàmens">Exàm.: —</span>
+          <span id="hdr-att-badge" class="badge badge-sm role-att" title="Mitjana global d'actituds">Act.: —</span>
+          <span id="hdr-global-badge" class="badge badge-sm tier-empty" title="Nota final total global">Final: —</span>
+        </div>
+        <button type="button" id="btn-bulletin" class="btn btn-xs" aria-pressed="false">Butlletí: Exacte</button>
+        <button type="button" id="btn-theme" class="btn btn-xs">
+          <svg id="theme-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="theme-lbl">Mode fosc</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="tabs-bar" aria-label="Navegació principal">
+      <button type="button" class="tab-btn active" data-tab="t1">T1</button>
+      <button type="button" class="tab-btn" data-tab="t2">T2</button>
+      <button type="button" class="tab-btn" data-tab="t3">T3</button>
+      <button type="button" class="tab-btn" data-tab="final">Mitjana Final</button>
+      <button type="button" class="tab-btn" data-tab="stats">Estadístiques</button>
+      <button type="button" class="tab-btn" data-tab="whatif">What if...</button>
+      <button type="button" class="tab-btn" data-tab="sync">Còpia / Sincronitzar</button>
+    </nav>
+
+    <div class="color-legend" aria-label="Llegenda de colors">
+      <span class="leg-item"><span class="leg-dot" style="background:var(--ex-solid);"></span>Exàmens</span>
+      <span class="leg-item"><span class="leg-dot" style="background:var(--at-solid);"></span>Actituds</span>
+      <span class="leg-item"><span class="leg-dot" style="background:var(--g-sus-solid);"></span>Insuficient (&lt;5)</span>
+      <span class="leg-item"><span class="leg-dot" style="background:var(--g-suf-solid);"></span>Suficient (5–5,99)</span>
+      <span class="leg-item"><span class="leg-dot" style="background:var(--g-be-solid);"></span>Bé (6–6,99)</span>
+      <span class="leg-item"><span class="leg-dot" style="background:var(--g-not-solid);"></span>Notable (7–8,99)</span>
+      <span class="leg-item"><span class="leg-dot" style="background:var(--g-exc-solid);"></span>Excel·lent (9–10)</span>
+    </div>
+  </header>
+
+  <main class="app-wrap">
+    <div id="err-banner" class="banner hidden">
+      <span id="err-text"></span>
+      <button type="button" class="btn btn-xs" id="btn-err-close">Tancar</button>
+    </div>
+    <div id="storage-banner" class="banner warn hidden">
+      <span>El navegador bloqueja <code>localStorage</code>. Recorda exportar un fitxer <code>.json</code> per conservar les teves notes.</span>
+    </div>
+
+    <!-- ============ T1 / T2 / T3 ============ -->
+    <section id="view-term">
+      <!-- 3 Hero Global Cards (Exams / Attitude / Final Total) -->
+      <div class="hero-kpi-grid" id="term-hero-kpis">
+        <div class="hero-card role-exam">
+          <div class="hero-card-top">
+            <span class="hero-lbl" id="t-hero-ex-lbl">Nota global d'exàmens (T1)</span>
+            <span class="hero-pill">Exàmens</span>
+          </div>
+          <div class="hero-val" id="t-hero-ex-val">—</div>
+          <div class="hero-sub" id="t-hero-ex-sub">0 assignatures amb exàmens · sense EDF</div>
+          <div class="hero-ref" id="t-hero-ex-ref"></div>
+        </div>
+
+        <div class="hero-card role-att">
+          <div class="hero-card-top">
+            <span class="hero-lbl" id="t-hero-at-lbl">Mitjana d'actituds (T1)</span>
+            <span class="hero-pill">Actitud</span>
+          </div>
+          <div class="hero-val" id="t-hero-at-val">—</div>
+          <div class="hero-sub" id="t-hero-at-sub">0 assign. (incl. EDF info)</div>
+          <div class="hero-ref" id="t-hero-at-ref"></div>
+        </div>
+
+        <div class="hero-card tier-empty" id="t-hero-fin-card">
+          <div class="hero-card-top">
+            <span class="hero-lbl" id="t-hero-fin-lbl">Nota final total (T1)</span>
+            <span class="hero-pill" id="t-hero-fin-tier">Pendent</span>
+          </div>
+          <div class="hero-val" id="t-hero-fin-val">—</div>
+          <div class="hero-sub" id="t-hero-fin-sub">0/10 assignatures avaluades</div>
+          <div class="hero-ref" id="t-hero-fin-ref"></div>
+        </div>
+      </div>
+
+      <div class="section-bar">
+        <div class="section-bar-left">
+          <span class="section-bar-title" id="t-bar-title">1r Trimestre (25%)</span>
+          <span class="mood-chip" id="t-mood-chip">42 notes carregades</span>
+        </div>
+        <div class="section-bar-right">
+          <select id="t-sort" class="select" style="width:auto;min-width:168px;min-height:34px;font-size:0.78rem;padding:4px 10px;" aria-label="Ordenar assignatures">
+            <option value="default">Ordre base</option>
+            <option value="final-desc">Millor nota final</option>
+            <option value="final-asc">Pitjor nota final</option>
+            <option value="exam-desc">Millor nota d'exàmens</option>
+            <option value="att-desc">Millor actitud</option>
+          </select>
+          <button type="button" class="btn btn-xs" data-bulk="collapse" data-scope="term">Contraure tot</button>
+          <button type="button" class="btn btn-xs" data-bulk="expand" data-scope="term">Desplegar tot</button>
+        </div>
+      </div>
+
+      <div id="subjects-grid" class="acc-grid cols-2"></div>
+    </section>
+
+    <!-- ============ MITJANA FINAL ============ -->
+    <section id="view-final" class="hidden">
+      <div class="hero-kpi-grid">
+        <div class="hero-card role-exam">
+          <div class="hero-card-top">
+            <span class="hero-lbl">Nota global d'exàmens</span>
+            <span class="hero-pill">Curs (25/30/45)</span>
+          </div>
+          <div class="hero-val" id="f-hero-ex-val">—</div>
+          <div class="hero-sub" id="f-hero-ex-sub">Assignatures amb exàmens · sense EDF</div>
+        </div>
+
+        <div class="hero-card role-att">
+          <div class="hero-card-top">
+            <span class="hero-lbl">Mitjana global d'actituds</span>
+            <span class="hero-pill">Actitud</span>
+          </div>
+          <div class="hero-val" id="f-hero-at-val">—</div>
+          <div class="hero-sub" id="f-hero-at-sub">Incl. EDF info</div>
+        </div>
+
+        <div class="hero-card tier-empty" id="f-hero-fin-card">
+          <div class="hero-card-top">
+            <span class="hero-lbl">Nota final total (Global)</span>
+            <span class="hero-pill" id="f-hero-fin-tier">Pendent</span>
+          </div>
+          <div class="hero-val" id="f-hero-fin-val">—</div>
+          <div class="hero-sub" id="f-hero-fin-sub">0/10 assignatures avaluades</div>
+        </div>
+      </div>
+
+      <div class="section-bar">
+        <label style="font-size:0.85rem;font-weight:600;display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <input type="checkbox" id="chk-final-bull" /> Mode butlletí (arrodoneix la nota final a enter x,50)
+        </label>
+        <span class="mood-chip" id="f-pf-chip">0 aprovades · 0 suspeses</span>
+      </div>
+
+      <article class="acc" data-acc="final-table">
+        <div class="acc-head" data-toggle-acc="final-table">
+          <div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">Resum anual complet per assignatura (Exàmens · Actitud · Final Total)</span></div>
+          <div class="acc-right"><span class="badge badge-sm role-exam">10 assignatures</span></div>
+        </div>
+        <div class="acc-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Assignatura</th>
+                  <th class="num">T1 (25%)</th>
+                  <th class="num">T2 (30%)</th>
+                  <th class="num">T3 (45%)</th>
+                  <th class="num col-exam">Exàmens</th>
+                  <th class="num col-att">Actitud</th>
+                  <th class="num">Final Total</th>
+                  <th class="num">Estat</th>
+                </tr>
+              </thead>
+              <tbody id="final-tbody"></tbody>
+              <tfoot id="final-tfoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <article class="acc" data-acc="final-chart">
+        <div class="acc-head" data-toggle-acc="final-chart">
+          <div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">Gràfic comparatiu SVG</span></div>
+          <div class="acc-right">
+            <div class="seg-group" id="final-chart-seg">
+              <button type="button" class="seg-btn active" data-fchart="final">Nota final</button>
+              <button type="button" class="seg-btn" data-fchart="exam">Exàmens</button>
+              <button type="button" class="seg-btn" data-fchart="att">Actitud</button>
+              <button type="button" class="seg-btn" data-fchart="compare">Comparativa</button>
+            </div>
+          </div>
+        </div>
+        <div class="acc-body">
+          <div id="final-bars-svg" class="svg-box"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ ESTADÍSTIQUES (17 MÒDULS) ============ -->
+    <section id="view-stats" class="hidden">
+      <div class="section-bar">
+        <span class="section-bar-title">Estadístiques completes (17 mòduls interactius)</span>
+        <div class="section-bar-right">
+          <button type="button" class="btn btn-xs" data-bulk="collapse" data-scope="stats">Contraure tot</button>
+          <button type="button" class="btn btn-xs" data-bulk="expand" data-scope="stats">Desplegar tot</button>
+        </div>
+      </div>
+
+      <!-- 1. Resum global Exàmens vs Actitud vs Final -->
+      <article class="acc" data-acc="st-1">
+        <div class="acc-head" data-toggle-acc="st-1"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">1. Resum global: Exàmens vs Actituds vs Final</span></div></div>
+        <div class="acc-body"><div id="st-m1"></div></div>
+      </article>
+
+      <div class="acc-grid cols-2">
+        <!-- 2. Rànquing Final -->
+        <article class="acc" data-acc="st-2">
+          <div class="acc-head" data-toggle-acc="st-2"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">2. Rànquing Nota final</span></div></div>
+          <div class="acc-body"><div id="st-m2" class="rank-list"></div></div>
+        </article>
+        <!-- 3. Rànquing Exàmens -->
+        <article class="acc" data-acc="st-3">
+          <div class="acc-head" data-toggle-acc="st-3"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">3. Rànquing Exàmens</span></div></div>
+          <div class="acc-body"><div id="st-m3" class="rank-list"></div></div>
+        </article>
+        <!-- 4. Rànquing Actituds -->
+        <article class="acc" data-acc="st-4">
+          <div class="acc-head" data-toggle-acc="st-4"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">4. Rànquing Actituds</span></div></div>
+          <div class="acc-body"><div id="st-m4" class="rank-list"></div></div>
+        </article>
+        <!-- 5. Bretxa Actitud - Examen -->
+        <article class="acc" data-acc="st-5">
+          <div class="acc-head" data-toggle-acc="st-5"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">5. Bretxa (Actitud − Examen)</span></div></div>
+          <div class="acc-body"><div id="st-m5" class="svg-box"></div></div>
+        </article>
+        <!-- 6. Dispersió Exàmens vs Actitud -->
+        <article class="acc" data-acc="st-6">
+          <div class="acc-head" data-toggle-acc="st-6"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">6. Dispersió SVG: Exàmens vs Actitud</span></div></div>
+          <div class="acc-body"><div id="st-m6" class="svg-box"></div><div id="st-m6-det" class="detail-strip">Passa el cursor o toca un punt per veure el detall.</div></div>
+        </article>
+        <!-- 7. Distribució per nivells -->
+        <article class="acc" data-acc="st-7">
+          <div class="acc-head" data-toggle-acc="st-7"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">7. Distribució per nivells (Histograma)</span></div></div>
+          <div class="acc-body"><div id="st-m7" class="svg-box"></div></div>
+        </article>
+        <!-- 8. Mitjanes per bloc -->
+        <article class="acc" data-acc="st-8">
+          <div class="acc-head" data-toggle-acc="st-8"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">8. Mitjanes per bloc temàtic</span></div></div>
+          <div class="acc-body"><div id="st-m8" class="svg-box"></div></div>
+        </article>
+        <!-- 9. Evolució T1 -> T2 -> T3 -->
+        <article class="acc" data-acc="st-9">
+          <div class="acc-head" data-toggle-acc="st-9"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">9. Evolució T1 &rarr; T2 &rarr; T3</span></div></div>
+          <div class="acc-body"><div id="st-m9" class="svg-box"></div></div>
+        </article>
+        <!-- 10. Impacte Bonus Anglès -->
+        <article class="acc" data-acc="st-10">
+          <div class="acc-head" data-toggle-acc="st-10"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">10. Impacte del bonus d'Anglès</span></div></div>
+          <div class="acc-body"><div id="st-m10"></div></div>
+        </article>
+        <!-- 11. Desviació estàndard i consistència -->
+        <article class="acc" data-acc="st-11">
+          <div class="acc-head" data-toggle-acc="st-11"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">11. Desviació estàndard i consistència</span></div></div>
+          <div class="acc-body"><div id="st-m11" class="rank-list"></div></div>
+        </article>
+        <!-- 12. Més a prop del següent tram -->
+        <article class="acc" data-acc="st-12">
+          <div class="acc-head" data-toggle-acc="st-12"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">12. Assignatures a prop del següent tram</span></div></div>
+          <div class="acc-body"><div id="st-m12" class="rank-list"></div></div>
+        </article>
+        <!-- 13. Contribució ponderada al global -->
+        <article class="acc" data-acc="st-13">
+          <div class="acc-head" data-toggle-acc="st-13"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">13. Contribució al global (10% cadascuna)</span></div></div>
+          <div class="acc-body"><div id="st-m13" class="rank-list"></div></div>
+        </article>
+        <!-- 14. Progrés d'avaluacions -->
+        <article class="acc" data-acc="st-14">
+          <div class="acc-head" data-toggle-acc="st-14"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">14. Progrés de proves completades</span></div></div>
+          <div class="acc-body"><div id="st-m14"></div></div>
+        </article>
+        <!-- 15. Nota màxima assolible -->
+        <article class="acc" data-acc="st-15">
+          <div class="acc-head" data-toggle-acc="st-15"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">15. Nota màxima assolible (amb 10s)</span></div></div>
+          <div class="acc-body"><div id="st-m15" class="rank-list"></div></div>
+        </article>
+      </div>
+
+      <!-- 16. Projecció necessària en T2/T3 -->
+      <article class="acc" data-acc="st-16" style="margin-top:14px;">
+        <div class="acc-head" data-toggle-acc="st-16">
+          <div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">16. Projecció necessària en T2/T3 per assolir objectiu</span></div>
+          <div class="acc-right"><label style="font-size:0.78rem;font-weight:600;display:flex;align-items:center;gap:6px;">Objectiu:<input type="text" inputmode="decimal" id="st-proj-target" class="input input-num" style="width:68px;min-height:32px;" value="8,00" /></label></div>
+        </div>
+        <div class="acc-body"><div id="st-m16" class="rank-list"></div></div>
+      </article>
+
+      <!-- 17. Taula detallada de totes les mètriques -->
+      <article class="acc" data-acc="st-17">
+        <div class="acc-head" data-toggle-acc="st-17"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">17. Taula detallada de totes les mètriques</span></div></div>
+        <div class="acc-body"><div class="table-wrap" id="st-m17"></div></div>
+      </article>
+    </section>
+
+    <!-- ============ WHAT IF... ============ -->
+    <section id="view-whatif" class="hidden">
+      <div class="hero-kpi-grid">
+        <div class="hero-card role-exam">
+          <div class="hero-card-top"><span class="hero-lbl">Global Exàmens (Sim.)</span><span class="hero-pill" id="wi-d-ex">Δ 0,00</span></div>
+          <div class="hero-val" id="wi-v-ex">—</div>
+          <div class="hero-sub" id="wi-r-ex">Real: —</div>
+        </div>
+        <div class="hero-card role-att">
+          <div class="hero-card-top"><span class="hero-lbl">Global Actituds (Sim.)</span><span class="hero-pill" id="wi-d-at">Δ 0,00</span></div>
+          <div class="hero-val" id="wi-v-at">—</div>
+          <div class="hero-sub" id="wi-r-at">Real: —</div>
+        </div>
+        <div class="hero-card tier-empty" id="wi-fin-card">
+          <div class="hero-card-top"><span class="hero-lbl">Global Final Total (Sim.)</span><span class="hero-pill" id="wi-d-fin">Δ 0,00</span></div>
+          <div class="hero-val" id="wi-v-fin">—</div>
+          <div class="hero-sub" id="wi-r-fin">Real: —</div>
+        </div>
+      </div>
+
+      <div class="section-bar">
+        <div class="section-bar-left">
+          <span class="section-bar-title">Simulador What if... (no modifica les notes reals)</span>
+        </div>
+        <div class="section-bar-right">
+          <button type="button" class="btn btn-xs btn-soft" data-save-sc="A">Desar A</button>
+          <button type="button" class="btn btn-xs btn-soft" data-save-sc="B">Desar B</button>
+          <button type="button" class="btn btn-xs btn-soft" data-save-sc="C">Desar C</button>
+          <button type="button" class="btn btn-xs" id="btn-sim-reset">Restablir des de notes reals</button>
+        </div>
+      </div>
+
+      <div class="acc-grid cols-2">
+        <article class="acc" data-acc="wi-goal">
+          <div class="acc-head" data-toggle-acc="wi-goal"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">Calculadora de nota objectiu</span></div></div>
+          <div class="acc-body">
+            <div style="display:grid;grid-template-columns:1fr 110px;gap:10px;margin-bottom:10px;">
+              <select id="wi-goal-sub" class="select"></select>
+              <input type="text" inputmode="decimal" id="wi-goal-target" class="input input-num" value="8,00" />
+            </div>
+            <div id="wi-goal-out" class="detail-strip"></div>
+          </div>
+        </article>
+
+        <article class="acc" data-acc="wi-sc">
+          <div class="acc-head" data-toggle-acc="wi-sc"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">Escenaris guardats (A / B / C)</span></div></div>
+          <div class="acc-body"><div id="wi-sc-list" class="rank-list"></div></div>
+        </article>
+      </div>
+
+      <article class="acc" data-acc="wi-table" style="margin-top:14px;">
+        <div class="acc-head" data-toggle-acc="wi-table"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">Modifica notes hipotètiques per trimestre</span></div></div>
+        <div class="acc-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Assignatura</th>
+                  <th class="num">T1 Sim.</th>
+                  <th class="num">T2 Sim.</th>
+                  <th class="num">T3 Sim.</th>
+                  <th class="num col-exam">Exàm.</th>
+                  <th class="num col-att">Act.</th>
+                  <th class="num">Real &rarr; Sim.</th>
+                </tr>
+              </thead>
+              <tbody id="wi-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ CÒPIA / SINCRONITZAR ============ -->
+    <section id="view-sync" class="hidden">
+      <div class="acc-grid cols-2">
+        <article class="acc" data-acc="sy-json">
+          <div class="acc-head" data-toggle-acc="sy-json"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">Còpia JSON i Sincronització</span></div></div>
+          <div class="acc-body">
+            <div class="preset-card">
+              <div>
+                <div style="font-size:0.86rem;font-weight:700;color:var(--primary-tx);">Les teves 42 notes del T1</div>
+                <div style="font-size:0.74rem;color:var(--text-muted);" id="sync-status-meta">42 notes guardades</div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" class="btn btn-xs btn-primary" id="btn-restore-preset">Restaurar les meves 42 notes (T1)</button>
+                <button type="button" class="btn btn-xs" id="btn-load-preset-ta">Carregar el meu JSON base</button>
+              </div>
+            </div>
+
+            <div class="drop-zone" id="json-drop">Arrossega aquí un fitxer <strong>.json</strong> o fes clic per seleccionar-lo</div>
+            <input type="file" id="file-imp" accept=".json,application/json" class="hidden" />
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <button type="button" class="btn btn-primary" id="btn-exp-json">Descarregar .json</button>
+              <button type="button" class="btn btn-soft" id="btn-copy-json">Copiar JSON</button>
+              <button type="button" class="btn btn-danger" id="btn-reset-all">Esborrar totes les notes</button>
+            </div>
+
+            <textarea id="json-ta" class="textarea" placeholder="Enganxa aquí un JSON per importar o combinar..."></textarea>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+              <button type="button" class="btn btn-primary" id="btn-apply-json">Importar (reemplaçar)</button>
+              <button type="button" class="btn" id="btn-merge-json">Combinar (fusionar)</button>
+            </div>
+            <div id="sync-fb" class="feedback hidden"></div>
+          </div>
+        </article>
+
+        <article class="acc" data-acc="sy-gs">
+          <div class="acc-head" data-toggle-acc="sy-gs"><div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="acc-title">Sincronització Google Apps Script (opcional)</span></div></div>
+          <div class="acc-body">
+            <input type="url" id="gs-url" class="input" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:10px;" />
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+              <button type="button" class="btn btn-xs" id="btn-gs-save">Desar URL</button>
+              <button type="button" class="btn btn-xs btn-primary" id="btn-gs-push">Push (Pujar)</button>
+              <button type="button" class="btn btn-xs btn-soft" id="btn-gs-pull">Pull (Baixar)</button>
+            </div>
+            <div id="gs-fb" class="feedback hidden"></div>
+            <p style="font-size:0.78rem;color:var(--text-muted);margin:10px 0 0;">La URL es guarda localment a <code>localStorage</code>. Admet respostes JSON estàndard amb <code>payload</code> o l'objecte directe de notes.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-conf" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 style="margin:0 0 8px;font-size:1.05rem;font-weight:700;" id="conf-title">Confirmar</h3>
+      <p style="margin:0 0 18px;font-size:0.86rem;color:var(--text-muted);line-height:1.5;" id="conf-msg"></p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="btn" id="conf-cancel">Cancel·lar</button>
+        <button type="button" class="btn btn-danger" id="conf-ok">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tooltip" class="tooltip hidden"></div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite">
+    <span id="toast-msg"></span>
+    <button type="button" id="toast-undo" class="btn btn-xs btn-soft hidden">Desfer</button>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var EPS = 1e-9;
+    var STORAGE_KEY = 'gestor_notes_v4_warm';
+    var GS_KEY = 'gestor_notes_v4_gs';
+    var TRIMS = ['t1', 't2', 't3'];
+    var TRIM_WEIGHTS = { t1: 0.25, t2: 0.30, t3: 0.45 };
+    var TRIM_LABELS = { t1: '1r Trimestre (25%)', t2: '2n Trimestre (30%)', t3: '3r Trimestre (45%)' };
+    var BLOCK_OPTIONS = ['Ciències / Mates', 'Llengües', 'Tecnologia / Programació', 'Humanitats', 'Ed. Física'];
+
+    var USER_PRESET_DATA = {
+      "t1": {
+        "pro": { "e1": "10,00", "e2": "10,00", "proj": "10,00", "eproj": "9,00", "act": "9,00" },
+        "tec": { "e1": "8,22", "e2": "7,80", "e3": "9,75", "act": "6,00" },
+        "edf": { "finalDirect": "8,41", "act": "8,00" },
+        "mat": { "e1": "7,25", "e2": "7,75", "e3": "9,45", "act": "8,63" },
+        "fis": { "e1": "8,00", "e2": "4,75", "e3": "8,50", "act": "8,10" },
+        "ang": {
+          "r1": "7,65", "r2": "5,00", "r3": "6,00",
+          "list1": "7,70", "list2": "",
+          "speak": "6,00", "w1": "6,90", "w2": "6,90",
+          "uoe": "5,00", "tread": "7,80", "act": "7,00"
+        },
+        "qui": { "e1": "6,75", "e2": "5,30", "e3": "5,40", "act": "8,30" },
+        "cat": { "e1": "5,90", "e2": "5,45", "act": "7,70" },
+        "cas": { "e1": "5,60", "e2": "5,20", "act": "8,00" },
+        "fil": { "e1": "5,00", "e2": "5,50", "act": "8,00" }
+      },
+      "t2": {
+        "pro": { "e1": "", "e2": "", "proj": "", "eproj": "", "act": "" },
+        "tec": { "e1": "", "e2": "", "e3": "", "act": "" },
+        "edf": { "finalDirect": "", "act": "" },
+        "mat": { "e1": "", "e2": "", "e3": "", "act": "" },
+        "fis": { "e1": "", "e2": "", "e3": "", "act": "" },
+        "ang": { "r1": "", "r2": "", "r3": "", "list1": "", "list2": "", "speak": "", "w1": "", "w2": "", "uoe": "", "tread": "", "act": "" },
+        "qui": { "e1": "", "e2": "", "e3": "", "act": "" },
+        "cat": { "e1": "", "e2": "", "act": "" },
+        "cas": { "e1": "", "e2": "", "act": "" },
+        "fil": { "e1": "", "e2": "", "act": "" }
+      },
+      "t3": {
+        "pro": { "e1": "", "e2": "", "proj": "", "eproj": "", "act": "" },
+        "tec": { "e1": "", "e2": "", "e3": "", "act": "" },
+        "edf": { "finalDirect": "", "act": "" },
+        "mat": { "e1": "", "e2": "", "e3": "", "act": "" },
+        "fis": { "e1": "", "e2": "", "e3": "", "act": "" },
+        "ang": { "r1": "", "r2": "", "r3": "", "list1": "", "list2": "", "speak": "", "w1": "", "w2": "", "uoe": "", "tread": "", "act": "" },
+        "qui": { "e1": "", "e2": "", "e3": "", "act": "" },
+        "cat": { "e1": "", "e2": "", "act": "" },
+        "cas": { "e1": "", "e2": "", "act": "" },
+        "fil": { "e1": "", "e2": "", "act": "" }
+      },
+      "blocks": {
+        "pro": "Tecnologia / Programació",
+        "tec": "Tecnologia / Programació",
+        "edf": "Ed. Física",
+        "mat": "Ciències / Mates",
+        "fis": "Ciències / Mates",
+        "ang": "Llengües",
+        "qui": "Ciències / Mates",
+        "cat": "Llengües",
+        "cas": "Llengües",
+        "fil": "Humanitats"
+      },
+      "scenarios": { "A": null, "B": null, "C": null },
+      "settings": { "theme": "light", "bulletin": false, "collapsed": {} }
+    };
+
+    var SUBJECTS = [
+      { id: 'mat', name: 'Matemàtiques', abbr: 'MAT', block: 'Ciències / Mates', type: 'sci', formula: '(15+35+50%)·0,9 + Act·0,1',
+        items: [
+          { k: 'e1',  label: 'Examen 1', w: 0.135, cat: 'exam' },
+          { k: 'e2',  label: 'Examen 2', w: 0.315, cat: 'exam' },
+          { k: 'e3',  label: 'Examen 3', w: 0.45,  cat: 'exam' },
+          { k: 'act', label: 'Actitud',  w: 0.10,  cat: 'att' }
+        ]
+      },
+      { id: 'fis', name: 'Física', abbr: 'FIS', block: 'Ciències / Mates', type: 'sci', formula: '(15+35+50%)·0,9 + Act·0,1',
+        items: [
+          { k: 'e1',  label: 'Examen 1', w: 0.135, cat: 'exam' },
+          { k: 'e2',  label: 'Examen 2', w: 0.315, cat: 'exam' },
+          { k: 'e3',  label: 'Examen 3', w: 0.45,  cat: 'exam' },
+          { k: 'act', label: 'Actitud',  w: 0.10,  cat: 'att' }
+        ]
+      },
+      { id: 'qui', name: 'Química', abbr: 'QUI', block: 'Ciències / Mates', type: 'sci', formula: '(15+35+50%)·0,9 + Act·0,1',
+        items: [
+          { k: 'e1',  label: 'Examen 1', w: 0.135, cat: 'exam' },
+          { k: 'e2',  label: 'Examen 2', w: 0.315, cat: 'exam' },
+          { k: 'e3',  label: 'Examen 3', w: 0.45,  cat: 'exam' },
+          { k: 'act', label: 'Actitud',  w: 0.10,  cat: 'att' }
+        ]
+      },
+      { id: 'tec', name: 'Tecnologia i Enginyeria', abbr: 'TEC', block: 'Tecnologia / Programació', type: 'sci', formula: '(15+35+50%)·0,9 + Act·0,1',
+        items: [
+          { k: 'e1',  label: 'Examen 1', w: 0.135, cat: 'exam' },
+          { k: 'e2',  label: 'Examen 2', w: 0.315, cat: 'exam' },
+          { k: 'e3',  label: 'Examen 3', w: 0.45,  cat: 'exam' },
+          { k: 'act', label: 'Actitud',  w: 0.10,  cat: 'att' }
+        ]
+      },
+      { id: 'cat', name: 'Llengua Catalana', abbr: 'CAT', block: 'Llengües', type: 'lang', formula: '(40+60%)·0,9 + Act·0,1',
+        items: [
+          { k: 'e1',  label: 'Examen 1', w: 0.36, cat: 'exam' },
+          { k: 'e2',  label: 'Examen 2', w: 0.54, cat: 'exam' },
+          { k: 'act', label: 'Actitud',  w: 0.10, cat: 'att' }
+        ]
+      },
+      { id: 'cas', name: 'Llengua Castellana', abbr: 'CAS', block: 'Llengües', type: 'lang', formula: '(40+60%)·0,9 + Act·0,1',
+        items: [
+          { k: 'e1',  label: 'Examen 1', w: 0.36, cat: 'exam' },
+          { k: 'e2',  label: 'Examen 2', w: 0.54, cat: 'exam' },
+          { k: 'act', label: 'Actitud',  w: 0.10, cat: 'att' }
+        ]
+      },
+      { id: 'fil', name: 'Filosofia', abbr: 'FIL', block: 'Humanitats', type: 'lang', formula: '(40+60%)·0,9 + Act·0,1',
+        items: [
+          { k: 'e1',  label: 'Examen 1', w: 0.36, cat: 'exam' },
+          { k: 'e2',  label: 'Examen 2', w: 0.54, cat: 'exam' },
+          { k: 'act', label: 'Actitud',  w: 0.10, cat: 'att' }
+        ]
+      },
+      { id: 'pro', name: 'Programació', abbr: 'PRO', block: 'Tecnologia / Programació', type: 'prog', formula: '(45+45+5+5%)·0,9 + Act·0,1',
+        items: [
+          { k: 'e1',    label: 'Examen 1',     w: 0.405, cat: 'exam' },
+          { k: 'e2',    label: 'Examen 2',     w: 0.405, cat: 'exam' },
+          { k: 'proj',  label: 'Projecte',     w: 0.045, cat: 'proj' },
+          { k: 'eproj', label: 'Ex. Projecte', w: 0.045, cat: 'proj' },
+          { k: 'act',   label: 'Actitud',      w: 0.10,  cat: 'att' }
+        ]
+      },
+      { id: 'edf', name: 'Educació Física', abbr: 'EDF', block: 'Ed. Física', type: 'manual', formula: 'Nota directa (Actitud informativa)',
+        items: [
+          { k: 'finalDirect', label: 'Nota Final Directa', w: 1.0, cat: 'manual' },
+          { k: 'act',         label: 'Actitud (info)',     w: 0.0, cat: 'info' }
+        ]
+      },
+      { id: 'ang', name: 'Anglès', abbr: 'ANG', block: 'Llengües', type: 'eng', formula: '(Ex. 100%)·0,9 + Act·0,1 + Bonus',
+        items: [
+          { k: 'uoe',   label: 'Use of English', w: 0.18, cat: 'exam' },
+          { k: 'tread', label: 'Reading final',  w: 0.18, cat: 'exam' },
+          { k: 'list1', label: 'Listening 1',    w: 0.09, cat: 'exam' },
+          { k: 'list2', label: 'Listening 2',    w: 0.09, cat: 'exam' },
+          { k: 'speak', label: 'Speaking',       w: 0.09, cat: 'exam' },
+          { k: 'w1',    label: 'Writing 1',      w: 0.09, cat: 'exam' },
+          { k: 'w2',    label: 'Writing 2',      w: 0.09, cat: 'exam' },
+          { k: 'r1',    label: 'Reading seg. 1', w: 0.03, cat: 'exam' },
+          { k: 'r2',    label: 'Reading seg. 2', w: 0.03, cat: 'exam' },
+          { k: 'r3',    label: 'Reading seg. 3', w: 0.03, cat: 'exam' },
+          { k: 'act',   label: 'Actitud (bonus)', w: 0.10, cat: 'att' }
+        ]
+      }
+    ];
+
+    /* ============================================================
+       HELPERS
+       ============================================================ */
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function parseNum(raw) {
+      if (raw === null || raw === undefined) return { val: null, valid: true };
+      var t = String(raw).trim().replace(/\s+/g, '').replace(',', '.');
+      if (t === '') return { val: null, valid: true };
+      var n = parseFloat(t);
+      if (!Number.isFinite(n) || n < 0 || n > 10) return { val: null, valid: false };
+      return { val: n, valid: true };
+    }
+    function toButlleti(v) {
+      if (v === null || !Number.isFinite(v)) return null;
+      return Math.min(10, Math.max(0, Math.floor(v + 0.5 + EPS)));
+    }
+    function fmt(v, d) {
+      if (v === null || v === undefined || !Number.isFinite(v)) return '—';
+      return v.toFixed(d === undefined ? 2 : d).replace('.', ',');
+    }
+    function fmtFinal(v) {
+      if (v === null || v === undefined || !Number.isFinite(v)) return '—';
+      return state.settings.bulletin ? String(toButlleti(v)) : fmt(v, 2);
+    }
+    function getGradeTier(val) {
+      if (val === null || val === undefined || !Number.isFinite(val)) {
+        return { key: 'empty', cls: 'tier-empty', label: 'Pendent', fg: 'var(--g-empty-fg)', solid: 'var(--g-empty-solid)' };
+      }
+      if (val < 5 - EPS) return { key: 'sus', cls: 'tier-sus', label: 'Insuficient', fg: 'var(--g-sus-fg)', solid: 'var(--g-sus-solid)' };
+      if (val < 6 - EPS) return { key: 'suf', cls: 'tier-suf', label: 'Suficient',   fg: 'var(--g-suf-fg)', solid: 'var(--g-suf-solid)' };
+      if (val < 7 - EPS) return { key: 'be',  cls: 'tier-be',  label: 'Bé',          fg: 'var(--g-be-fg)',  solid: 'var(--g-be-solid)' };
+      if (val < 9 - EPS) return { key: 'not', cls: 'tier-not', label: 'Notable',     fg: 'var(--g-not-fg)', solid: 'var(--g-not-solid)' };
+      return { key: 'exc', cls: 'tier-exc', label: 'Excel·lent', fg: 'var(--g-exc-fg)', solid: 'var(--g-exc-solid)' };
+    }
+    function applyTierClass(el, val, useBull) {
+      if (!el) return;
+      ['tier-empty', 'tier-sus', 'tier-suf', 'tier-be', 'tier-not', 'tier-exc', 'tier-imp'].forEach(function (c) { el.classList.remove(c); });
+      var v = (useBull && val !== null && Number.isFinite(val)) ? toButlleti(val) : val;
+      el.classList.add(getGradeTier(v).cls);
+    }
+    function avg(arr) {
+      return arr.length ? arr.reduce(function (a, b) { return a + b; }, 0) / arr.length : null;
+    }
+    function stdDev(arr) {
+      if (arr.length < 2) return 0;
+      var m = avg(arr);
+      return Math.sqrt(arr.reduce(function (a, b) { return a + Math.pow(b - m, 2); }, 0) / arr.length);
+    }
+    function getEnglishBonus(act) {
+      if (act === null || !Number.isFinite(act)) return { factor: 1.0, missing: true };
+      if (act <= 6.5 + EPS) return { factor: 1.0, missing: false };
+      if (act <= 8.5 + EPS) return { factor: 1.15, missing: false };
+      return { factor: 1.25, missing: false };
+    }
+
+    function showErr(msg) {
+      var b = document.getElementById('err-banner'), t = document.getElementById('err-text');
+      if (b && t) { t.textContent = 'Ui, ha passat un error: ' + msg; b.classList.remove('hidden'); }
+    }
+    window.addEventListener('error', function (e) { showErr(e && e.message ? e.message : 'Error inesperat'); });
+
+    var toastTimer = null, toastUndoFn = null;
+    function showToast(msg, undoFn) {
+      clearTimeout(toastTimer);
+      var toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toastUndoFn = typeof undoFn === 'function' ? undoFn : null;
+      document.getElementById('toast-undo').classList.toggle('hidden', !toastUndoFn);
+      toast.classList.remove('hidden');
+      toastTimer = setTimeout(function () { toast.classList.add('hidden'); toastUndoFn = null; }, undoFn ? 5200 : 3000);
+    }
+    function showTip(evt, html, borderColor) {
+      var tip = document.getElementById('tooltip');
+      tip.innerHTML = html; tip.style.borderColor = borderColor || 'var(--border-strong)';
+      tip.classList.remove('hidden');
+      var x = (evt.clientX || 0) + 14, y = (evt.clientY || 0) + 14;
+      if (x + 230 > window.innerWidth) x = Math.max(10, (evt.clientX || 0) - 220);
+      if (y + 90 > window.innerHeight) y = Math.max(10, (evt.clientY || 0) - 80);
+      tip.style.left = x + 'px'; tip.style.top = y + 'px';
+    }
+    function hideTip() { document.getElementById('tooltip').classList.add('hidden'); }
+    function copyText(txt, cb) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { if (cb) cb(); }).catch(function () { fbCopy(txt, cb); });
+      } else fbCopy(txt, cb);
+    }
+    function fbCopy(txt, cb) {
+      try {
+        var t = document.createElement('textarea'); t.value = txt; t.style.position = 'fixed'; t.style.left = '-9999px';
+        document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t);
+        if (cb) cb();
+      } catch (e) {}
+    }
+
+    /* ============================================================
+       STATE MANAGEMENT & ROBUST JSON SYNC
+       ============================================================ */
+    function createEmptyData() {
+      var d = { t1: {}, t2: {}, t3: {}, blocks: {}, scenarios: { A: null, B: null, C: null }, settings: { theme: 'light', bulletin: false, collapsed: {} } };
+      TRIMS.forEach(function (tk) {
+        SUBJECTS.forEach(function (s) {
+          d[tk][s.id] = {};
+          s.items.forEach(function (it) { d[tk][s.id][it.k] = ''; });
+        });
+      });
+      SUBJECTS.forEach(function (s) { d.blocks[s.id] = s.block; });
+      return d;
+    }
+    function countStoredGrades(data) {
+      var cnt = 0;
+      if (!data || typeof data !== 'object') return 0;
+      TRIMS.forEach(function (tk) {
+        if (!data[tk] || typeof data[tk] !== 'object') return;
+        SUBJECTS.forEach(function (s) {
+          if (!data[tk][s.id] || typeof data[tk][s.id] !== 'object') return;
+          s.items.forEach(function (it) {
+            if (parseNum(data[tk][s.id][it.k]).val !== null) cnt++;
+          });
+        });
+      });
+      return cnt;
+    }
+    function extractAndParseJson(text) {
+      var clean = String(text == null ? '' : text)
+        .replace(/^\uFEFF/, '')
+        .replace(/[\u201C\u201D]/g, '"')
+        .replace(/[\u2018\u2019]/g, "'")
+        .trim();
+      clean = clean.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      var first = clean.indexOf('{'), last = clean.lastIndexOf('}');
+      if (first >= 0 && last > first) clean = clean.slice(first, last + 1);
+      return JSON.parse(clean);
+    }
+    function normalizeState(raw) {
+      var d = createEmptyData(), count = 0;
+      if (!raw || typeof raw !== 'object') return { data: d, count: 0 };
+      if (raw.settings && typeof raw.settings === 'object') {
+        if (raw.settings.theme === 'dark' || raw.settings.theme === 'light') d.settings.theme = raw.settings.theme;
+        if (typeof raw.settings.bulletin === 'boolean') d.settings.bulletin = raw.settings.bulletin;
+        if (raw.settings.collapsed && typeof raw.settings.collapsed === 'object') d.settings.collapsed = raw.settings.collapsed;
+      }
+      if (raw.blocks && typeof raw.blocks === 'object') {
+        SUBJECTS.forEach(function (s) {
+          if (BLOCK_OPTIONS.indexOf(raw.blocks[s.id]) >= 0) d.blocks[s.id] = raw.blocks[s.id];
+        });
+      }
+      TRIMS.forEach(function (tk) {
+        if (!raw[tk] || typeof raw[tk] !== 'object') return;
+        SUBJECTS.forEach(function (s) {
+          if (!raw[tk][s.id] || typeof raw[tk][s.id] !== 'object') return;
+          s.items.forEach(function (it) {
+            var v = raw[tk][s.id][it.k];
+            if (v !== undefined && v !== null && String(v).trim() !== '') {
+              var p = parseNum(v);
+              if (p.val !== null) { d[tk][s.id][it.k] = fmt(p.val, 2); count++; }
+            }
+          });
+        });
+      });
+      if (raw.scenarios && typeof raw.scenarios === 'object') {
+        ['A', 'B', 'C'].forEach(function (k) {
+          if (raw.scenarios[k] && raw.scenarios[k].t1) d.scenarios[k] = raw.scenarios[k];
+        });
+      }
+      return { data: d, count: count };
+    }
+    function mergeState(current, incoming) {
+      var merged = JSON.parse(JSON.stringify(current || createEmptyData())), updated = 0;
+      if (!incoming || typeof incoming !== 'object') return { data: merged, count: 0 };
+      if (incoming.settings && typeof incoming.settings === 'object') {
+        if (incoming.settings.theme === 'dark' || incoming.settings.theme === 'light') merged.settings.theme = incoming.settings.theme;
+        if (typeof incoming.settings.bulletin === 'boolean') merged.settings.bulletin = incoming.settings.bulletin;
+      }
+      if (incoming.blocks && typeof incoming.blocks === 'object') {
+        SUBJECTS.forEach(function (s) {
+          if (BLOCK_OPTIONS.indexOf(incoming.blocks[s.id]) >= 0) merged.blocks[s.id] = incoming.blocks[s.id];
+        });
+      }
+      TRIMS.forEach(function (tk) {
+        if (!incoming[tk] || typeof incoming[tk] !== 'object') return;
+        SUBJECTS.forEach(function (s) {
+          if (!incoming[tk][s.id] || typeof incoming[tk][s.id] !== 'object') return;
+          s.items.forEach(function (it) {
+            var p = parseNum(incoming[tk][s.id][it.k]);
+            if (p.val !== null) { merged[tk][s.id][it.k] = fmt(p.val, 2); updated++; }
+          });
+        });
+      });
+      return { data: merged, count: updated };
+    }
+
+    var storageBlocked = false, loadedPresetOnStart = false;
+    function loadState() {
+      try {
+        var r = localStorage.getItem(STORAGE_KEY);
+        if (r) {
+          var norm = normalizeState(JSON.parse(r));
+          if (norm.count > 0) return norm.data;
+        }
+      } catch (e) { storageBlocked = true; }
+      var preset = normalizeState(USER_PRESET_DATA).data;
+      loadedPresetOnStart = true;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(preset)); } catch (e) { storageBlocked = true; }
+      return preset;
+    }
+
+    var state = loadState();
+    var simData = JSON.parse(JSON.stringify(state));
+    var activeTab = 't1', termSort = 'default', finalChartMode = 'final', saveTimer = null, confCb = null;
+
+    function persist() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+        catch (e) { storageBlocked = true; document.getElementById('storage-banner').classList.remove('hidden'); }
+      }, 150);
+    }
+
+    /* ============================================================
+       CORE CALCULATION ENGINE (Exact Exams, Attitude, Final)
+       ============================================================ */
+    function computeSubjectTerm(sub, termObj) {
+      var tObj = termObj || {};
+      var res = {
+        examAvg: null, projAvg: null, attVal: null, baseGrade: null, finalGrade: null,
+        bonusFactor: 1.0, bonusMissing: false, capped: false,
+        filledCount: 0, totalCount: 0, allValues: []
+      };
+      if (sub.type === 'manual') {
+        var fv = parseNum(tObj.finalDirect).val;
+        var av = parseNum(tObj.act).val;
+        res.attVal = av;
+        res.baseGrade = fv;
+        res.finalGrade = fv;
+        res.totalCount = 1;
+        res.filledCount = fv !== null ? 1 : 0;
+        if (fv !== null) res.allValues.push(fv);
+        return res;
+      }
+
+      var totW = 0, doneS = 0, doneW = 0;
+      var exS = 0, exW = 0;
+      var prS = 0, prW = 0;
+      sub.items.forEach(function (it) {
+        var sc = parseNum(tObj[it.k]).val;
+        if (it.w > 0) { res.totalCount++; totW += it.w; }
+        if (sc !== null) {
+          res.allValues.push(sc);
+          if (it.w > 0) { res.filledCount++; doneS += sc * it.w; doneW += it.w; }
+          if (it.cat === 'exam') { exS += sc * it.w; exW += it.w; }
+          else if (it.cat === 'proj') { prS += sc * it.w; prW += it.w; }
+          else if (it.cat === 'att') { res.attVal = sc; }
+        }
+      });
+
+      res.examAvg = exW > 0 ? exS / exW : null;
+      res.projAvg = prW > 0 ? prS / prW : null;
+      res.baseGrade = doneW > 0 ? doneS / doneW : null;
+
+      if (sub.type === 'eng') {
+        var b = getEnglishBonus(res.attVal);
+        res.bonusFactor = b.factor;
+        res.bonusMissing = b.missing;
+        if (res.baseGrade !== null) {
+          var raw = res.baseGrade * b.factor;
+          res.capped = raw > 10 + EPS;
+          res.finalGrade = Math.min(10, Math.max(0, raw));
+        }
+      } else {
+        res.finalGrade = res.baseGrade;
+      }
+      return res;
+    }
+
+    function weightedAcrossTrims(terms, field) {
+      var s = 0, w = 0;
+      TRIMS.forEach(function (tk) {
+        var v = terms[tk][field];
+        if (v !== null && v !== undefined && Number.isFinite(v)) {
+          s += v * TRIM_WEIGHTS[tk]; w += TRIM_WEIGHTS[tk];
+        }
+      });
+      return w > 0 ? s / w : null;
+    }
+
+    function computeModel(dataState) {
+      var bySub = {}, evalCount = 0, totalPossible = 0;
+      var trimStats = {
+        t1: { exams: [], attsAll: [], attsNoEdf: [], finals: [] },
+        t2: { exams: [], attsAll: [], attsNoEdf: [], finals: [] },
+        t3: { exams: [], attsAll: [], attsNoEdf: [], finals: [] }
+      };
+      var gExams = [], gAttsAll = [], gAttsNoEdf = [], gFinals = [];
+      var pass = 0, fail = 0;
+
+      SUBJECTS.forEach(function (sub) {
+        var terms = {}, allVals = [], filled = 0, total = 0;
+        TRIMS.forEach(function (tk) {
+          var tr = computeSubjectTerm(sub, dataState[tk][sub.id]);
+          terms[tk] = tr;
+          filled += tr.filledCount; total += tr.totalCount;
+          allVals = allVals.concat(tr.allValues);
+          if (tr.examAvg !== null && sub.type !== 'manual') trimStats[tk].exams.push(tr.examAvg);
+          if (tr.attVal !== null) {
+            trimStats[tk].attsAll.push(tr.attVal);
+            if (sub.type !== 'manual') trimStats[tk].attsNoEdf.push(tr.attVal);
+          }
+          if (tr.finalGrade !== null) trimStats[tk].finals.push(tr.finalGrade);
+        });
+
+        evalCount += filled; totalPossible += total;
+        var examAvg = sub.type !== 'manual' ? weightedAcrossTrims(terms, 'examAvg') : null;
+        var attAvg = weightedAcrossTrims(terms, 'attVal');
+        var finalAvg = weightedAcrossTrims(terms, 'finalGrade');
+        var baseAvg = weightedAcrossTrims(terms, 'baseGrade');
+
+        if (examAvg !== null) gExams.push(examAvg);
+        if (attAvg !== null) {
+          gAttsAll.push(attAvg);
+          if (sub.type !== 'manual') gAttsNoEdf.push(attAvg);
+        }
+        if (finalAvg !== null) {
+          gFinals.push(finalAvg);
+          if (finalAvg >= 5 - EPS) pass++; else fail++;
+        }
+
+        var maxPossible = 0;
+        TRIMS.forEach(function (tk) {
+          var copy = JSON.parse(JSON.stringify(dataState[tk][sub.id] || {}));
+          sub.items.forEach(function (it) {
+            if (parseNum(copy[it.k]).val === null) copy[it.k] = '10';
+          });
+          var mr = computeSubjectTerm(sub, copy);
+          maxPossible += (mr.finalGrade !== null ? mr.finalGrade : 10) * TRIM_WEIGHTS[tk];
+        });
+
+        bySub[sub.id] = {
+          sub: sub, terms: terms,
+          examAvg: examAvg, attAvg: attAvg, finalAvg: finalAvg, baseAvg: baseAvg,
+          finalBull: toButlleti(finalAvg),
+          maxPossible: maxPossible,
+          sd: stdDev(allVals),
+          filled: filled, total: total,
+          block: (dataState.blocks && dataState.blocks[sub.id]) || sub.block
+        };
+      });
+
+      var trims = {};
+      TRIMS.forEach(function (tk) {
+        trims[tk] = {
+          globalExamAvg: avg(trimStats[tk].exams),
+          globalExamCount: trimStats[tk].exams.length,
+          globalAttAvg: avg(trimStats[tk].attsAll),
+          globalAttCount: trimStats[tk].attsAll.length,
+          globalAttAvgWeighted: avg(trimStats[tk].attsNoEdf),
+          globalFinalAvg: avg(trimStats[tk].finals),
+          globalFinalCount: trimStats[tk].finals.length
+        };
+      });
+
+      return {
+        bySub: bySub,
+        trims: trims,
+        globalExamAvg: avg(gExams),
+        globalExamCount: gExams.length,
+        globalAttAvg: avg(gAttsAll),
+        globalAttCount: gAttsAll.length,
+        globalAttAvgWeighted: avg(gAttsNoEdf),
+        globalFinalAvg: avg(gFinals),
+        globalFinalCount: gFinals.length,
+        pass: pass, fail: fail,
+        evalCount: evalCount,
+        totalPossible: totalPossible
+      };
+    }
+
+    /* ============================================================
+       UI UPDATERS
+       ============================================================ */
+    function applyTheme() {
+      var isDark = state.settings.theme === 'dark';
+      document.documentElement.setAttribute('data-theme', state.settings.theme);
+      document.getElementById('theme-lbl').textContent = isDark ? 'Mode clar' : 'Mode fosc';
+      document.getElementById('theme-icon').innerHTML = isDark
+        ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    }
+    function applyBulletin() {
+      var b = document.getElementById('btn-bulletin');
+      b.textContent = state.settings.bulletin ? 'Butlletí: Enter' : 'Butlletí: Exacte';
+      b.setAttribute('aria-pressed', String(state.settings.bulletin));
+      var chk = document.getElementById('chk-final-bull');
+      if (chk) chk.checked = state.settings.bulletin;
+    }
+    function updateHeaderBadges(m) {
+      var model = m || computeModel(state);
+      document.getElementById('hdr-exam-badge').textContent = 'Exàm.: ' + fmt(model.globalExamAvg);
+      document.getElementById('hdr-att-badge').textContent = 'Act.: ' + fmt(model.globalAttAvg);
+      var finEl = document.getElementById('hdr-global-badge');
+      applyTierClass(finEl, model.globalFinalAvg, state.settings.bulletin);
+      finEl.textContent = 'Final: ' + fmtFinal(model.globalFinalAvg);
+    }
+    function applyAccordionStates() {
+      document.querySelectorAll('[data-acc]').forEach(function (el) {
+        el.classList.toggle('collapsed', !!(state.settings.collapsed && state.settings.collapsed[el.getAttribute('data-acc')]));
+      });
+    }
+    function openConfirm(title, msg, fn) {
+      document.getElementById('conf-title').textContent = title;
+      document.getElementById('conf-msg').textContent = msg;
+      confCb = fn;
+      document.getElementById('modal-conf').classList.remove('hidden');
+    }
+
+    /* ============================================================
+       VIEW: T1 / T2 / T3 (3 Hero Cards + 3 Mini-Pills + 3 Boxes)
+       ============================================================ */
+    function getSortedSubjects(m, tk) {
+      var list = SUBJECTS.slice();
+      if (termSort === 'final-desc') list.sort(function (a, b) { return (m.bySub[b.id].terms[tk].finalGrade ?? -1) - (m.bySub[a.id].terms[tk].finalGrade ?? -1); });
+      else if (termSort === 'final-asc') list.sort(function (a, b) { return (m.bySub[a.id].terms[tk].finalGrade ?? 99) - (m.bySub[b.id].terms[tk].finalGrade ?? 99); });
+      else if (termSort === 'exam-desc') list.sort(function (a, b) { return (m.bySub[b.id].terms[tk].examAvg ?? -1) - (m.bySub[a.id].terms[tk].examAvg ?? -1); });
+      else if (termSort === 'att-desc') list.sort(function (a, b) { return (m.bySub[b.id].terms[tk].attVal ?? -1) - (m.bySub[a.id].terms[tk].attVal ?? -1); });
+      return list;
+    }
+
+    function renderTermView(tk) {
+      var m = computeModel(state);
+      document.getElementById('t-bar-title').textContent = TRIM_LABELS[tk];
+      var sorted = getSortedSubjects(m, tk);
+      var html = '';
+
+      sorted.forEach(function (sub) {
+        var accKey = 'term-' + sub.id;
+        var isCol = !!(state.settings.collapsed && state.settings.collapsed[accKey]);
+        html += '<article class="acc' + (isCol ? ' collapsed' : '') + '" id="tcard-' + sub.id + '" data-acc="' + accKey + '">';
+        html += '  <div class="acc-head" data-toggle-acc="' + accKey + '">';
+        html += '    <div class="acc-title-wrap"><span class="acc-chev">▾</span><span class="subj-dot" id="tdot-' + sub.id + '"></span><div class="acc-title-block"><span class="acc-title">' + esc(sub.name) + '</span><span class="acc-sub">' + esc(sub.formula) + '</span></div></div>';
+        html += '    <div class="acc-right">';
+        html += '      <span class="mini-pill role-exam" id="mp-ex-' + sub.id + '"' + (sub.type === 'manual' ? ' title="Nota directa (sense exàmens)"' : '') + '><span class="mp-lbl">Exàm.</span><span id="mp-ex-v-' + sub.id + '">—</span></span>';
+        html += '      <span class="mini-pill ' + (sub.type === 'manual' ? 'role-att-info' : 'role-att') + '" id="mp-at-' + sub.id + '"><span class="mp-lbl">Act.</span><span id="mp-at-v-' + sub.id + '">—</span>' + (sub.type === 'manual' ? '<em>info</em>' : '') + '</span>';
+        html += '      <span class="mini-pill tier-empty" id="mp-fn-' + sub.id + '"><span class="mp-lbl">Final</span><span id="mp-fn-v-' + sub.id + '">—</span><em id="mp-fn-b-' + sub.id + '"></em></span>';
+        html += '      <button type="button" class="btn btn-icon" data-reset-sub="' + sub.id + '" title="Esborrar notes d\'aquesta assignatura" aria-label="Esborrar notes">&#8635;</button>';
+        html += '    </div>';
+        html += '  </div>';
+        html += '  <div class="acc-body">';
+        sub.items.forEach(function (it) {
+          var rawStr = state[tk][sub.id][it.k] || '';
+          var pVal = parseNum(rawStr).val;
+          var wTxt = it.w > 0 ? fmt(it.w * 100, Math.abs((it.w * 100) % 1) < 1e-6 ? 0 : 1) + '%' : 'Info';
+          html += '<div class="item-row">';
+          html += '  <div class="item-lbl">' + esc(it.label) + '</div>';
+          html += '  <div class="item-w">' + wTxt + '</div>';
+          html += '  <input type="text" inputmode="decimal" class="input input-num ' + getGradeTier(pVal).cls + '" placeholder="0–10" data-term="' + tk + '" data-sub="' + sub.id + '" data-item="' + it.k + '" value="' + esc(rawStr) + '" />';
+          html += '</div>';
+        });
+
+        // 3 KPI Summary Boxes inside each expanded subject card
+        html += '<div class="subj-summary-strip">';
+        html += '  <div class="subj-sum-box role-exam"><span>Mitjana exàmens</span><strong id="bx-ex-' + sub.id + '">—</strong><small id="bx-ex-s-' + sub.id + '">' + (sub.type === 'manual' ? 'Nota directa' : (sub.type === 'prog' ? 'Només e1 i e2' : 'Ponderada')) + '</small></div>';
+        html += '  <div class="subj-sum-box ' + (sub.type === 'manual' ? 'role-att-info' : 'role-att') + '"><span>Actitud' + (sub.type === 'manual' ? ' (info)' : '') + '</span><strong id="bx-at-' + sub.id + '">—</strong><small>' + (sub.type === 'manual' ? 'No altera la nota' : (sub.type === 'eng' ? 'Amb bonus' : 'Pes 10%')) + '</small></div>';
+        html += '  <div class="subj-sum-box is-final tier-empty" id="bx-fn-box-' + sub.id + '"><span>Nota final total</span><strong id="bx-fn-' + sub.id + '">—</strong><small id="bx-fn-s-' + sub.id + '">Pendent</small></div>';
+        html += '</div>';
+
+        if (sub.type === 'prog' || sub.type === 'eng' || sub.type === 'manual') {
+          html += '<div class="subj-extra-note" id="extra-' + sub.id + '"></div>';
+        }
+
+        html += '  </div></article>';
+      });
+
+      document.getElementById('subjects-grid').innerHTML = html;
+      patchTermOutputs(tk);
+    }
+
+    function patchTermOutputs(tk) {
+      var m = computeModel(state);
+      updateHeaderBadges(m);
+      var ts = m.trims[tk];
+      var TK = tk.toUpperCase();
+
+      // Update 3 Hero Cards
+      document.getElementById('t-hero-ex-lbl').textContent = "Nota global d'exàmens (" + TK + ")";
+      document.getElementById('t-hero-ex-val').textContent = fmt(ts.globalExamAvg);
+      document.getElementById('t-hero-ex-sub').textContent = ts.globalExamCount + ' assignatures amb exàmens · sense EDF';
+      document.getElementById('t-hero-ex-ref').textContent = m.globalExamAvg !== null ? 'Mitjana curs: ' + fmt(m.globalExamAvg) : '';
+
+      document.getElementById('t-hero-at-lbl').textContent = "Mitjana d'actituds (" + TK + ")";
+      document.getElementById('t-hero-at-val').textContent = fmt(ts.globalAttAvg);
+      document.getElementById('t-hero-at-sub').textContent = ts.globalAttCount + ' assign. (incl. EDF info) · ' + fmt(ts.globalAttAvgWeighted) + ' sense EDF';
+      document.getElementById('t-hero-at-ref').textContent = m.globalAttAvg !== null ? 'Mitjana curs: ' + fmt(m.globalAttAvg) : '';
+
+      var finCard = document.getElementById('t-hero-fin-card');
+      applyTierClass(finCard, ts.globalFinalAvg, state.settings.bulletin);
+      document.getElementById('t-hero-fin-lbl').textContent = 'Nota final total (' + TK + ')';
+      document.getElementById('t-hero-fin-tier').textContent = getGradeTier(ts.globalFinalAvg).label;
+      document.getElementById('t-hero-fin-val').innerHTML = fmtFinal(ts.globalFinalAvg) + (state.settings.bulletin && ts.globalFinalAvg !== null ? '<small>(' + fmt(ts.globalFinalAvg) + ')</small>' : '');
+      document.getElementById('t-hero-fin-sub').textContent = getGradeTier(ts.globalFinalAvg).label + ' · ' + ts.globalFinalCount + '/10 assignatures avaluades';
+      document.getElementById('t-hero-fin-ref').textContent = m.globalFinalAvg !== null ? 'Mitjana global curs: ' + fmt(m.globalFinalAvg) : '';
+
+      var termFilled = 0;
+      SUBJECTS.forEach(function (sub) {
+        var tr = m.bySub[sub.id].terms[tk];
+        termFilled += tr.filledCount;
+        var tier = getGradeTier(state.settings.bulletin ? toButlleti(tr.finalGrade) : tr.finalGrade);
+
+        var card = document.getElementById('tcard-' + sub.id);
+        if (card) card.style.borderLeftColor = tier.solid;
+        var dot = document.getElementById('tdot-' + sub.id);
+        if (dot) dot.style.backgroundColor = tier.solid;
+
+        var mpEx = document.getElementById('mp-ex-v-' + sub.id);
+        if (mpEx) mpEx.textContent = sub.type === 'manual' ? '—' : fmt(tr.examAvg);
+        var mpAt = document.getElementById('mp-at-v-' + sub.id);
+        if (mpAt) mpAt.textContent = fmt(tr.attVal);
+        var mpFn = document.getElementById('mp-fn-' + sub.id);
+        if (mpFn) applyTierClass(mpFn, tr.finalGrade, state.settings.bulletin);
+        var mpFnV = document.getElementById('mp-fn-v-' + sub.id);
+        if (mpFnV) mpFnV.textContent = fmtFinal(tr.finalGrade);
+        var mpFnB = document.getElementById('mp-fn-b-' + sub.id);
+        if (mpFnB) mpFnB.textContent = (sub.type === 'eng' && tr.bonusFactor > 1 && !tr.bonusMissing) ? '×' + fmt(tr.bonusFactor, 2) : '';
+
+        var bxEx = document.getElementById('bx-ex-' + sub.id);
+        if (bxEx) bxEx.textContent = sub.type === 'manual' ? '—' : fmt(tr.examAvg);
+        var bxAt = document.getElementById('bx-at-' + sub.id);
+        if (bxAt) bxAt.textContent = fmt(tr.attVal);
+        var bxFnBox = document.getElementById('bx-fn-box-' + sub.id);
+        if (bxFnBox) applyTierClass(bxFnBox, tr.finalGrade, state.settings.bulletin);
+        var bxFn = document.getElementById('bx-fn-' + sub.id);
+        if (bxFn) bxFn.textContent = fmtFinal(tr.finalGrade);
+        var bxFnS = document.getElementById('bx-fn-s-' + sub.id);
+        if (bxFnS) bxFnS.textContent = tr.finalGrade !== null ? (getGradeTier(tr.finalGrade).label + (state.settings.bulletin ? ' · Exacta: ' + fmt(tr.finalGrade) : '')) : 'Pendent';
+
+        var extra = document.getElementById('extra-' + sub.id);
+        if (extra) {
+          if (sub.type === 'prog') {
+            extra.innerHTML = '<span><strong>Projectes:</strong> ' + fmt(tr.projAvg) + ' (mitjana proj i eproj)</span><span>Exàmens només inclou e1 i e2</span>';
+          } else if (sub.type === 'eng') {
+            extra.innerHTML = '<span><strong>Base sense bonus:</strong> ' + fmt(tr.baseGrade) + '</span><span>Bonus: <strong>×' + fmt(tr.bonusFactor, 2) + '</strong>' + (tr.capped ? ' (topall 10,00)' : '') + '</span>';
+          } else if (sub.type === 'manual') {
+            extra.innerHTML = '<span><strong>Educació Física:</strong> Actitud informativa (no altera la nota final)</span>';
+          }
+        }
+      });
+
+      document.getElementById('t-mood-chip').textContent = termFilled + ' notes a ' + TK;
+    }
+
+    /* ============================================================
+       VIEW: MITJANA FINAL
+       ============================================================ */
+    function renderFinalView() {
+      var m = computeModel(state);
+      updateHeaderBadges(m);
+      applyAccordionStates();
+
+      document.getElementById('f-hero-ex-val').textContent = fmt(m.globalExamAvg);
+      document.getElementById('f-hero-ex-sub').textContent = m.globalExamCount + ' assignatures amb exàmens · sense EDF';
+      document.getElementById('f-hero-at-val').textContent = fmt(m.globalAttAvg);
+      document.getElementById('f-hero-at-sub').textContent = m.globalAttCount + ' assign. (incl. EDF info) · ' + fmt(m.globalAttAvgWeighted) + ' sense EDF';
+
+      var finCard = document.getElementById('f-hero-fin-card');
+      applyTierClass(finCard, m.globalFinalAvg, state.settings.bulletin);
+      document.getElementById('f-hero-fin-tier').textContent = getGradeTier(m.globalFinalAvg).label;
+      document.getElementById('f-hero-fin-val').innerHTML = fmtFinal(m.globalFinalAvg) + (state.settings.bulletin && m.globalFinalAvg !== null ? '<small>(' + fmt(m.globalFinalAvg) + ')</small>' : '');
+      document.getElementById('f-hero-fin-sub').textContent = getGradeTier(m.globalFinalAvg).label + ' · ' + m.globalFinalCount + '/10 assignatures avaluades';
+      document.getElementById('f-pf-chip').textContent = m.pass + ' aprovades · ' + m.fail + ' suspeses';
+
+      document.getElementById('final-tbody').innerHTML = SUBJECTS.map(function (s) {
+        var r = m.bySub[s.id];
+        var t = getGradeTier(r.finalAvg);
+        return '<tr>' +
+          '<td><strong>' + esc(s.name) + '</strong><div style="font-size:0.7rem;color:var(--text-muted);">' + esc(r.block) + ' · 10% global</div></td>' +
+          '<td class="num"><span class="badge ' + getGradeTier(r.terms.t1.finalGrade).cls + '">' + fmtFinal(r.terms.t1.finalGrade) + '</span></td>' +
+          '<td class="num"><span class="badge ' + getGradeTier(r.terms.t2.finalGrade).cls + '">' + fmtFinal(r.terms.t2.finalGrade) + '</span></td>' +
+          '<td class="num"><span class="badge ' + getGradeTier(r.terms.t3.finalGrade).cls + '">' + fmtFinal(r.terms.t3.finalGrade) + '</span></td>' +
+          '<td class="num"><span class="badge role-exam">' + (s.type === 'manual' ? '—' : fmt(r.examAvg)) + '</span></td>' +
+          '<td class="num"><span class="badge ' + (s.type === 'manual' ? 'role-att-info' : 'role-att') + '">' + fmt(r.attAvg) + (s.type === 'manual' ? ' info' : '') + '</span></td>' +
+          '<td class="num"><span class="badge ' + t.cls + '"><strong>' + fmtFinal(r.finalAvg) + '</strong></span></td>' +
+          '<td class="num"><span class="badge badge-sm ' + t.cls + '">' + t.label + '</span></td>' +
+          '</tr>';
+      }).join('');
+
+      document.getElementById('final-tfoot').innerHTML = '<tr>' +
+        '<td>GLOBAL (Mitjana)</td>' +
+        '<td class="num">' + fmtFinal(m.trims.t1.globalFinalAvg) + '</td>' +
+        '<td class="num">' + fmtFinal(m.trims.t2.globalFinalAvg) + '</td>' +
+        '<td class="num">' + fmtFinal(m.trims.t3.globalFinalAvg) + '</td>' +
+        '<td class="num"><span class="badge role-exam">' + fmt(m.globalExamAvg) + '</span><div style="font-size:0.65rem;color:var(--text-muted);font-weight:500;">' + m.globalExamCount + ' assign.</div></td>' +
+        '<td class="num"><span class="badge role-att">' + fmt(m.globalAttAvg) + '</span><div style="font-size:0.65rem;color:var(--text-muted);font-weight:500;">' + fmt(m.globalAttAvgWeighted) + ' sense EDF</div></td>' +
+        '<td class="num"><span class="badge ' + getGradeTier(m.globalFinalAvg).cls + '">' + fmtFinal(m.globalFinalAvg) + '</span></td>' +
+        '<td class="num"><span class="badge badge-sm ' + getGradeTier(m.globalFinalAvg).cls + '">' + getGradeTier(m.globalFinalAvg).label + '</span></td>' +
+        '</tr>';
+
+      renderFinalChartSvg(m);
+    }
+
+    function renderFinalChartSvg(m) {
+      var W = 740, rowH = finalChartMode === 'compare' ? 40 : 30, pL = 132, pR = 56, pT = 20, pB = 26, H = pT + pB + SUBJECTS.length * rowH, pW = W - pL - pR;
+      var xOf = function (v) { return pL + (Math.max(0, Math.min(10, v || 0)) / 10) * pW; };
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '">';
+      [0, 2, 5, 8, 10].forEach(function (t) {
+        var x = xOf(t);
+        svg += '<line x1="' + x + '" y1="' + pT + '" x2="' + x + '" y2="' + (H - pB) + '" stroke="' + (t === 5 ? 'var(--g-sus-solid)' : 'var(--border)') + '"' + (t === 5 ? ' stroke-dasharray="4 4"' : '') + ' />';
+        svg += '<text x="' + x + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" font-weight="600" fill="' + (t === 5 ? 'var(--g-sus-fg)' : 'var(--text-muted)') + '">' + t + '</text>';
+      });
+
+      SUBJECTS.forEach(function (s, i) {
+        var y = pT + i * rowH, r = m.bySub[s.id];
+        svg += '<text x="' + (pL - 10) + '" y="' + (y + (finalChartMode === 'compare' ? 23 : 18)) + '" text-anchor="end" font-size="11" font-weight="600" fill="var(--text)">' + esc(s.abbr) + '</text>';
+        if (finalChartMode === 'compare') {
+          if (r.examAvg !== null) svg += '<rect x="' + pL + '" y="' + (y + 4) + '" width="' + Math.max(0, xOf(r.examAvg) - pL).toFixed(1) + '" height="8" rx="4" fill="var(--ex-solid)" data-tip="' + esc(s.name) + ' · Exàmens: ' + fmt(r.examAvg) + '" style="cursor:pointer;" />';
+          if (r.attAvg !== null) svg += '<rect x="' + pL + '" y="' + (y + 14) + '" width="' + Math.max(0, xOf(r.attAvg) - pL).toFixed(1) + '" height="8" rx="4" fill="var(--at-solid)" data-tip="' + esc(s.name) + ' · Actitud: ' + fmt(r.attAvg) + '" style="cursor:pointer;" />';
+          if (r.finalAvg !== null) svg += '<rect x="' + pL + '" y="' + (y + 24) + '" width="' + Math.max(0, xOf(r.finalAvg) - pL).toFixed(1) + '" height="8" rx="4" fill="' + getGradeTier(r.finalAvg).solid + '" data-tip="' + esc(s.name) + ' · Final: ' + fmt(r.finalAvg) + '" style="cursor:pointer;" />';
+        } else {
+          var val = finalChartMode === 'exam' ? r.examAvg : (finalChartMode === 'att' ? r.attAvg : r.finalAvg);
+          var col = finalChartMode === 'exam' ? 'var(--ex-solid)' : (finalChartMode === 'att' ? 'var(--at-solid)' : getGradeTier(val).solid);
+          svg += '<rect x="' + pL + '" y="' + (y + 5) + '" width="' + pW + '" height="16" rx="6" fill="var(--surface-soft)" />';
+          if (val !== null) {
+            svg += '<rect x="' + pL + '" y="' + (y + 5) + '" width="' + Math.max(0, xOf(val) - pL).toFixed(1) + '" height="16" rx="6" fill="' + col + '" data-tip="' + esc(s.name) + ': ' + fmt(val) + '" style="cursor:pointer;" />';
+            svg += '<text x="' + (xOf(val) + 7).toFixed(1) + '" y="' + (y + 17) + '" font-size="10.5" font-weight="700" fill="var(--text)">' + fmt(val) + '</text>';
+          }
+        }
+      });
+      var box = document.getElementById('final-bars-svg');
+      box.innerHTML = svg + '</svg>';
+      box.querySelectorAll('[data-tip]').forEach(function (el) {
+        el.addEventListener('mousemove', function (e) { showTip(e, el.getAttribute('data-tip')); });
+        el.addEventListener('mouseleave', hideTip);
+      });
+    }
+
+    /* ============================================================
+       VIEW: ESTADÍSTIQUES (17 MÒDULS)
+       ============================================================ */
+    function renderStatsView() {
+      var m = computeModel(state);
+      updateHeaderBadges(m);
+      applyAccordionStates();
+
+      // 1. Resum global Exàmens vs Actitud vs Final
+      document.getElementById('st-m1').innerHTML =
+        '<div class="kpi-grid cols-3" style="margin-bottom:0;">' +
+        '<div class="kpi-card role-exam"><span class="kpi-lbl">Nota global d\'exàmens</span><span class="kpi-val">' + fmt(m.globalExamAvg) + '</span><span class="kpi-sub">' + m.globalExamCount + ' assignatures (sense EDF)</span></div>' +
+        '<div class="kpi-card role-att"><span class="kpi-lbl">Mitjana global d\'actituds</span><span class="kpi-val">' + fmt(m.globalAttAvg) + '</span><span class="kpi-sub">' + fmt(m.globalAttAvgWeighted) + ' sense EDF info</span></div>' +
+        '<div class="kpi-card ' + getGradeTier(m.globalFinalAvg).cls + '"><span class="kpi-lbl">Nota final total</span><span class="kpi-val">' + fmt(m.globalFinalAvg) + '</span><span class="kpi-sub">' + getGradeTier(m.globalFinalAvg).label + '</span></div>' +
+        '</div>';
+
+      // Helper rankings
+      var mkRank = function (id, getter, clsFn) {
+        var rows = SUBJECTS.map(function (s) { return { s: s, v: getter(m.bySub[s.id]) }; })
+          .filter(function (x) { return x.v !== null; }).sort(function (a, b) { return b.v - a.v; });
+        document.getElementById(id).innerHTML = rows.length ? rows.map(function (r, i) {
+          return '<div class="rank-item"><span><strong>' + (i + 1) + '.</strong> ' + esc(r.s.name) + '</span><span class="badge ' + clsFn(r.v, r.s) + '">' + fmt(r.v) + '</span></div>';
+        }).join('') : '<div class="empty-state">Encara sense dades.</div>';
+      };
+      mkRank('st-m2', function (r) { return r.finalAvg; }, function (v) { return getGradeTier(v).cls; });
+      mkRank('st-m3', function (r) { return r.examAvg; }, function () { return 'role-exam'; });
+      mkRank('st-m4', function (r) { return r.attAvg; }, function (v, s) { return s.type === 'manual' ? 'role-att-info' : 'role-att'; });
+
+      // 5. Bretxa Actitud - Examen
+      var gaps = SUBJECTS.map(function (s) {
+        var r = m.bySub[s.id];
+        if (r.examAvg === null || r.attAvg === null) return null;
+        return { s: s, d: r.attAvg - r.examAvg };
+      }).filter(Boolean).sort(function (a, b) { return b.d - a.d; });
+      var mxG = Math.max(0.5, Math.max.apply(null, gaps.map(function (g) { return Math.abs(g.d); }).concat([0.5])));
+      var gSvg = '<svg viewBox="0 0 380 ' + (16 + gaps.length * 24) + '"><line x1="190" y1="6" x2="190" y2="' + (10 + gaps.length * 24) + '" stroke="var(--text-muted)" opacity="0.5"/>';
+      gaps.forEach(function (g, i) {
+        var y = 8 + i * 24, bw = (Math.abs(g.d) / mxG) * 120, x = g.d >= 0 ? 190 : 190 - bw;
+        gSvg += '<text x="40" y="' + (y + 10) + '" text-anchor="end" font-size="10" font-weight="600" fill="var(--text)">' + esc(g.s.abbr) + '</text>';
+        gSvg += '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + Math.max(2, bw).toFixed(1) + '" height="13" rx="6" fill="' + (g.d >= 0 ? 'var(--at-solid)' : 'var(--ex-solid)') + '"/>';
+        gSvg += '<text x="' + (g.d >= 0 ? x + bw + 5 : x - 5).toFixed(1) + '" y="' + (y + 10) + '" text-anchor="' + (g.d >= 0 ? 'start' : 'end') + '" font-size="9.5" font-weight="700" fill="var(--text)">' + (g.d >= 0 ? '+' : '') + fmt(g.d) + '</text>';
+      });
+      document.getElementById('st-m5').innerHTML = gSvg + '</svg>';
+
+      // 6. Dispersió SVG Exàmens vs Actitud
+      var scSvg = '<svg viewBox="0 0 360 210"><line x1="30" y1="184" x2="340" y2="16" stroke="var(--border-strong)" stroke-dasharray="4 4"/>';
+      SUBJECTS.forEach(function (s) {
+        var r = m.bySub[s.id]; if (r.examAvg === null || r.attAvg === null) return;
+        var cx = 30 + (r.examAvg / 10) * 310, cy = 184 - (r.attAvg / 10) * 168;
+        scSvg += '<g data-sc="' + s.id + '" style="cursor:pointer;"><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="11" fill="' + getGradeTier(r.finalAvg).solid + '" stroke="var(--surface)" stroke-width="2"/><text x="' + cx.toFixed(1) + '" y="' + (cy + 3.5).toFixed(1) + '" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">' + esc(s.abbr) + '</text></g>';
+      });
+      var m6 = document.getElementById('st-m6');
+      m6.innerHTML = scSvg + '</svg>';
+      m6.querySelectorAll('[data-sc]').forEach(function (el) {
+        el.addEventListener('mouseenter', function () {
+          var r = m.bySub[el.getAttribute('data-sc')];
+          document.getElementById('st-m6-det').innerHTML = '<strong>' + esc(r.sub.name) + '</strong> · Exàmens: ' + fmt(r.examAvg) + ' · Actitud: ' + fmt(r.attAvg) + ' · Final: ' + fmt(r.finalAvg);
+        });
+      });
+
+      // 7. Distribució per nivells
+      var buckets = [
+        { l: 'Insuf.', c: 0, col: 'var(--g-sus-solid)' }, { l: 'Sufic.', c: 0, col: 'var(--g-suf-solid)' },
+        { l: 'Bé', c: 0, col: 'var(--g-be-solid)' }, { l: 'Notab.', c: 0, col: 'var(--g-not-solid)' },
+        { l: 'Excel.', c: 0, col: 'var(--g-exc-solid)' }
+      ];
+      SUBJECTS.forEach(function (s) {
+        var v = m.bySub[s.id].finalAvg; if (v === null) return;
+        if (v < 5 - EPS) buckets[0].c++; else if (v < 6 - EPS) buckets[1].c++; else if (v < 7 - EPS) buckets[2].c++; else if (v < 9 - EPS) buckets[3].c++; else buckets[4].c++;
+      });
+      var mxB = Math.max(1, Math.max.apply(null, buckets.map(function (b) { return b.c; })));
+      var bSvg = '<svg viewBox="0 0 360 150">';
+      buckets.forEach(function (b, i) {
+        var bh = (b.c / mxB) * 100, cx = 36 + i * 72;
+        bSvg += '<rect x="' + (cx - 20) + '" y="' + (122 - bh) + '" width="40" height="' + bh + '" rx="7" fill="' + b.col + '"/>';
+        bSvg += '<text x="' + cx + '" y="' + (116 - bh) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">' + b.c + '</text>';
+        bSvg += '<text x="' + cx + '" y="140" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--text-muted)">' + b.l + '</text>';
+      });
+      document.getElementById('st-m7').innerHTML = bSvg + '</svg>';
+
+      // 8. Mitjanes per bloc temàtic
+      var blkSvg = '<svg viewBox="0 0 380 ' + (16 + BLOCK_OPTIONS.length * 28) + '">';
+      BLOCK_OPTIONS.forEach(function (blk, i) {
+        var vs = SUBJECTS.map(function (s) { return m.bySub[s.id]; }).filter(function (r) { return r.block === blk && r.finalAvg !== null; }).map(function (r) { return r.finalAvg; });
+        var v = avg(vs), y = 10 + i * 28;
+        blkSvg += '<text x="128" y="' + (y + 12) + '" text-anchor="end" font-size="10" font-weight="600" fill="var(--text)">' + esc(blk) + '</text>';
+        blkSvg += '<rect x="136" y="' + y + '" width="190" height="16" rx="6" fill="var(--surface-soft)"/>';
+        if (v !== null) {
+          blkSvg += '<rect x="136" y="' + y + '" width="' + (v / 10 * 190).toFixed(1) + '" height="16" rx="6" fill="' + getGradeTier(v).solid + '"/>';
+          blkSvg += '<text x="334" y="' + (y + 12) + '" font-size="10" font-weight="700" fill="var(--text)">' + fmt(v) + '</text>';
+        }
+      });
+      document.getElementById('st-m8').innerHTML = blkSvg + '</svg>';
+
+      // 9. Evolució T1 -> T2 -> T3
+      var evoXs = [60, 180, 300], evoPts = [];
+      var evoSvg = '<svg viewBox="0 0 360 140"><line x1="20" y1="70" x2="340" y2="70" stroke="var(--g-sus-solid)" stroke-dasharray="4 4"/>';
+      TRIMS.forEach(function (tk, i) {
+        var v = m.trims[tk].globalFinalAvg;
+        evoSvg += '<text x="' + evoXs[i] + '" y="132" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-muted)">' + tk.toUpperCase() + '</text>';
+        if (v !== null) {
+          var py = 115 - (v / 10) * 95;
+          evoPts.push(evoXs[i] + ',' + py.toFixed(1));
+          evoSvg += '<circle cx="' + evoXs[i] + '" cy="' + py.toFixed(1) + '" r="6" fill="' + getGradeTier(v).solid + '" stroke="var(--surface)" stroke-width="2"/>';
+          evoSvg += '<text x="' + evoXs[i] + '" y="' + (py - 11).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text)">' + fmt(v) + '</text>';
+        }
+      });
+      if (evoPts.length >= 2) evoSvg += '<polyline fill="none" stroke="var(--primary)" stroke-width="2.5" points="' + evoPts.join(' ') + '"/>';
+      document.getElementById('st-m9').innerHTML = evoSvg + '</svg>';
+
+      // 10. Impacte Bonus Anglès
+      var ang = m.bySub.ang, bDiff = (ang.finalAvg !== null && ang.baseAvg !== null) ? ang.finalAvg - ang.baseAvg : 0;
+      document.getElementById('st-m10').innerHTML =
+        '<div class="rank-item"><span>Nota base Anglès (sense bonus)</span><span class="badge role-exam">' + fmt(ang.baseAvg) + '</span></div>' +
+        '<div class="rank-item" style="margin-top:6px;"><span>Multiplicador T1</span><span class="badge role-att">×' + fmt(ang.terms.t1.bonusFactor, 2) + '</span></div>' +
+        '<div class="rank-item" style="margin-top:6px;"><span>Nota final Anglès (impacte <strong class="delta-pos">+' + fmt(bDiff) + '</strong>)</span><span class="badge ' + getGradeTier(ang.finalAvg).cls + '">' + fmt(ang.finalAvg) + '</span></div>';
+
+      // 11. Desviació estàndard
+      var sds = SUBJECTS.map(function (s) { return { s: s, sd: m.bySub[s.id].sd }; }).sort(function (a, b) { return a.sd - b.sd; });
+      document.getElementById('st-m11').innerHTML = sds.slice(0, 6).map(function (x) {
+        return '<div class="rank-item"><span>' + esc(x.s.name) + '</span><span class="badge badge-sm">σ ' + fmt(x.sd) + '</span></div>';
+      }).join('');
+
+      // 12. Més a prop del següent tram
+      var trimsNext = SUBJECTS.map(function (s) {
+        var v = m.bySub[s.id].finalAvg; if (v === null) return null;
+        var tgt = v < 5 ? 5 : (v < 6 ? 6 : (v < 7 ? 7 : (v < 9 ? 9 : 10)));
+        if (v >= 9.99) return null;
+        return { s: s, v: v, tgt: tgt, need: tgt - v };
+      }).filter(Boolean).sort(function (a, b) { return a.need - b.need; }).slice(0, 5);
+      document.getElementById('st-m12').innerHTML = trimsNext.map(function (x) {
+        return '<div class="rank-item"><span><strong>' + esc(x.s.abbr) + '</strong> ' + fmt(x.v) + ' &rarr; ' + x.tgt + ',00</span><span class="badge tier-suf">+' + fmt(x.need) + '</span></div>';
+      }).join('');
+
+      // 13. Contribució al global
+      document.getElementById('st-m13').innerHTML = SUBJECTS.map(function (s) {
+        var v = m.bySub[s.id].finalAvg;
+        return '<div class="rank-item"><span>' + esc(s.abbr) + ' (' + esc(s.name) + ')</span><strong>' + (v !== null ? '+' + fmt(v / 10, 3) : '—') + ' pts</strong></div>';
+      }).slice(0, 6).join('');
+
+      // 14. Progrés completat
+      var pct = m.totalPossible ? Math.round((m.evalCount / m.totalPossible) * 100) : 0;
+      document.getElementById('st-m14').innerHTML =
+        '<div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;margin-bottom:6px;"><span>Proves completades</span><span>' + m.evalCount + ' / ' + m.totalPossible + ' (' + pct + '%)</span></div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:var(--primary);"></div></div>';
+
+      // 15. Nota màxima assolible
+      document.getElementById('st-m15').innerHTML = SUBJECTS.map(function (s) {
+        var mp = m.bySub[s.id].maxPossible;
+        return '<div class="rank-item"><span>' + esc(s.abbr) + '</span><span class="badge ' + getGradeTier(mp).cls + '">Sostre: ' + fmt(mp) + '</span></div>';
+      }).slice(0, 6).join('');
+
+      // 16. Projecció necessària T2/T3
+      renderStat16Proj(m);
+
+      // 17. Taula detallada
+      document.getElementById('st-m17').innerHTML = '<table><thead><tr><th>Assignatura</th><th class="num col-exam">Exàmens</th><th class="num col-att">Actitud</th><th class="num">Final</th><th class="num">σ</th><th class="num">Sostre</th><th class="num">Proves</th></tr></thead><tbody>' +
+        SUBJECTS.map(function (s) {
+          var r = m.bySub[s.id];
+          return '<tr><td><strong>' + esc(s.name) + '</strong></td>' +
+            '<td class="num">' + (s.type === 'manual' ? '—' : fmt(r.examAvg)) + '</td>' +
+            '<td class="num">' + fmt(r.attAvg) + (s.type === 'manual' ? ' info' : '') + '</td>' +
+            '<td class="num"><span class="badge ' + getGradeTier(r.finalAvg).cls + '">' + fmt(r.finalAvg) + '</span></td>' +
+            '<td class="num">' + fmt(r.sd) + '</td>' +
+            '<td class="num">' + fmt(r.maxPossible) + '</td>' +
+            '<td class="num">' + r.filled + '/' + r.total + '</td></tr>';
+        }).join('') + '</tbody></table>';
+    }
+
+    function renderStat16Proj(m) {
+      var tgt = parseNum(document.getElementById('st-proj-target').value).val; if (tgt === null) tgt = 8;
+      document.getElementById('st-m16').innerHTML = SUBJECTS.map(function (s) {
+        var t1 = m.bySub[s.id].terms.t1.finalGrade;
+        if (t1 === null) return '<div class="rank-item"><span>' + esc(s.name) + '</span><span>—</span></div>';
+        var need = (tgt - t1 * 0.25) / 0.75;
+        var cls = need > 10 ? 'tier-imp' : getGradeTier(Math.max(0, need)).cls;
+        return '<div class="rank-item"><span><strong>' + esc(s.name) + '</strong> (T1: ' + fmt(t1) + ')</span><span class="badge ' + cls + '">' + (need > 10 ? 'Inassolible (' + fmt(need) + ')' : (need <= 0 ? 'Assegurat' : fmt(need) + ' a T2/T3')) + '</span></div>';
+      }).join('');
+    }
+
+    /* ============================================================
+       VIEW: WHAT IF...
+       ============================================================ */
+    function renderWhatIfView() {
+      applyAccordionStates();
+      var gSel = document.getElementById('wi-goal-sub');
+      if (!gSel.options.length) gSel.innerHTML = SUBJECTS.map(function (s) { return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join('');
+      updateWhatIfSummary();
+      renderWhatIfTable();
+      renderWhatIfScenarios();
+      updateWhatIfGoal();
+    }
+
+    function fmtDelta(d) {
+      if (d === null || !Number.isFinite(d)) return 'Δ —';
+      return 'Δ ' + (d >= 0 ? '+' : '') + fmt(d);
+    }
+
+    function updateWhatIfSummary() {
+      var mR = computeModel(state), mS = computeModel(simData);
+      document.getElementById('wi-v-ex').textContent = fmt(mS.globalExamAvg);
+      document.getElementById('wi-r-ex').textContent = 'Real: ' + fmt(mR.globalExamAvg);
+      document.getElementById('wi-d-ex').textContent = fmtDelta(mS.globalExamAvg !== null && mR.globalExamAvg !== null ? mS.globalExamAvg - mR.globalExamAvg : null);
+
+      document.getElementById('wi-v-at').textContent = fmt(mS.globalAttAvg);
+      document.getElementById('wi-r-at').textContent = 'Real: ' + fmt(mR.globalAttAvg);
+      document.getElementById('wi-d-at').textContent = fmtDelta(mS.globalAttAvg !== null && mR.globalAttAvg !== null ? mS.globalAttAvg - mR.globalAttAvg : null);
+
+      applyTierClass(document.getElementById('wi-fin-card'), mS.globalFinalAvg, state.settings.bulletin);
+      document.getElementById('wi-v-fin').textContent = fmtFinal(mS.globalFinalAvg);
+      document.getElementById('wi-r-fin').textContent = 'Real: ' + fmtFinal(mR.globalFinalAvg);
+      document.getElementById('wi-d-fin').textContent = fmtDelta(mS.globalFinalAvg !== null && mR.globalFinalAvg !== null ? mS.globalFinalAvg - mR.globalFinalAvg : null);
+    }
+
+    function renderWhatIfTable() {
+      var mR = computeModel(state), mS = computeModel(simData);
+      document.getElementById('wi-tbody').innerHTML = SUBJECTS.map(function (s) {
+        var r = mS.bySub[s.id];
+        var cell = function (tk) {
+          var v = r.terms[tk].finalGrade;
+          return '<td class="num"><input type="text" inputmode="decimal" class="input input-num ' + getGradeTier(v).cls + '" style="width:72px;min-height:34px;" data-sim="' + s.id + ':' + tk + '" value="' + (v !== null ? esc(fmt(v, 2)) : '') + '" placeholder="—" /></td>';
+        };
+        return '<tr><td><strong>' + esc(s.name) + '</strong></td>' + cell('t1') + cell('t2') + cell('t3') +
+          '<td class="num" id="wi-ex-' + s.id + '">' + (s.type === 'manual' ? '—' : fmt(r.examAvg)) + '</td>' +
+          '<td class="num" id="wi-at-' + s.id + '">' + fmt(r.attAvg) + '</td>' +
+          '<td class="num" id="wi-fn-' + s.id + '"><span class="badge ' + getGradeTier(mR.bySub[s.id].finalAvg).cls + '">' + fmt(mR.bySub[s.id].finalAvg) + '</span> &rarr; <span class="badge ' + getGradeTier(r.finalAvg).cls + '"><strong>' + fmt(r.finalAvg) + '</strong></span></td></tr>';
+      }).join('');
+    }
+
+    function renderWhatIfScenarios() {
+      document.getElementById('wi-sc-list').innerHTML = ['A', 'B', 'C'].map(function (k) {
+        var sc = state.scenarios[k];
+        if (!sc) return '<div class="rank-item"><span>Escenari ' + k + '</span><span style="font-size:0.75rem;color:var(--text-muted);">Buit</span></div>';
+        var sm = computeModel(sc);
+        return '<div class="rank-item"><span><strong>Escenari ' + k + '</strong> · Final: ' + fmt(sm.globalFinalAvg) + ' (Exàm. ' + fmt(sm.globalExamAvg) + ' · Act. ' + fmt(sm.globalAttAvg) + ')</span><button type="button" class="btn btn-xs btn-soft" data-load-sc="' + k + '">Carregar</button></div>';
+      }).join('');
+    }
+
+    function updateWhatIfGoal() {
+      var sid = document.getElementById('wi-goal-sub').value || SUBJECTS[0].id;
+      var tgt = parseNum(document.getElementById('wi-goal-target').value).val; if (tgt === null) tgt = 8;
+      var r = computeModel(simData).bySub[sid], t1 = r.terms.t1.finalGrade;
+      var out = document.getElementById('wi-goal-out');
+      if (t1 === null) { out.textContent = 'Introdueix una nota al T1 per calcular l\'objectiu.'; return; }
+      var need = (tgt - t1 * 0.25) / 0.75;
+      out.innerHTML = '<span>Per arribar a <strong>' + fmt(tgt) + '</strong> a ' + esc(r.sub.name) + ' (T1: ' + fmt(t1) + '):</span><span class="badge ' + (need > 10 ? 'tier-imp' : getGradeTier(Math.max(0, need)).cls) + '">' + (need > 10 ? 'Inassolible (' + fmt(need) + ')' : (need <= 0 ? 'Ja assegurat!' : 'Necessites ' + fmt(need) + ' a T2 i T3')) + '</span>';
+    }
+
+    /* ============================================================
+       NAVIGATION & SYNC
+       ============================================================ */
+    function updateSyncStatusMeta() {
+      var el = document.getElementById('sync-status-meta');
+      if (el) el.textContent = countStoredGrades(state) + ' notes guardades';
+    }
+    function applySyncedState(nextState, count, label, fbId, fbText) {
+      var backup = JSON.parse(JSON.stringify(state));
+      state = nextState;
+      simData = JSON.parse(JSON.stringify(state));
+      persist();
+      applyTheme();
+      applyBulletin();
+      applyAccordionStates();
+      updateHeaderBadges();
+      updateSyncStatusMeta();
+      switchTab(activeTab);
+      if (fbId) {
+        var fb = document.getElementById(fbId);
+        if (fb) { fb.textContent = fbText || (label + ' (' + count + ' notes).'); fb.className = 'feedback tier-exc'; fb.classList.remove('hidden'); }
+      }
+      showToast(label + ' (' + count + ' notes).', function () {
+        state = backup; simData = JSON.parse(JSON.stringify(state));
+        persist(); applyTheme(); applyBulletin(); applyAccordionStates(); updateHeaderBadges(); updateSyncStatusMeta(); switchTab(activeTab);
+      });
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === tab); });
+      ['view-term', 'view-final', 'view-stats', 'view-whatif', 'view-sync'].forEach(function (id) { document.getElementById(id).classList.add('hidden'); });
+      if (tab === 'final') { document.getElementById('view-final').classList.remove('hidden'); renderFinalView(); }
+      else if (tab === 'stats') { document.getElementById('view-stats').classList.remove('hidden'); renderStatsView(); }
+      else if (tab === 'whatif') { document.getElementById('view-whatif').classList.remove('hidden'); renderWhatIfView(); }
+      else if (tab === 'sync') { document.getElementById('view-sync').classList.remove('hidden'); applyAccordionStates(); updateSyncStatusMeta(); }
+      else { document.getElementById('view-term').classList.remove('hidden'); renderTermView(tab); }
+    }
+
+    function bindEvents() {
+      document.getElementById('btn-err-close').addEventListener('click', function () { document.getElementById('err-banner').classList.add('hidden'); });
+      document.getElementById('toast-undo').addEventListener('click', function () {
+        if (toastUndoFn) { var fn = toastUndoFn; toastUndoFn = null; document.getElementById('toast').classList.add('hidden'); clearTimeout(toastTimer); fn(); }
+      });
+      document.querySelectorAll('.tab-btn').forEach(function (b) { b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); }); });
+      document.getElementById('btn-theme').addEventListener('click', function () { state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark'; applyTheme(); persist(); });
+      document.getElementById('btn-bulletin').addEventListener('click', function () { state.settings.bulletin = !state.settings.bulletin; applyBulletin(); persist(); switchTab(activeTab); });
+      document.getElementById('chk-final-bull').addEventListener('change', function () { state.settings.bulletin = this.checked; applyBulletin(); persist(); renderFinalView(); });
+      document.getElementById('t-sort').addEventListener('change', function () { termSort = this.value; if (TRIMS.indexOf(activeTab) >= 0) renderTermView(activeTab); });
+
+      document.querySelectorAll('[data-fchart]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          finalChartMode = b.getAttribute('data-fchart');
+          document.querySelectorAll('[data-fchart]').forEach(function (x) { x.classList.toggle('active', x === b); });
+          renderFinalChartSvg(computeModel(state));
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        var resetBtn = e.target.closest('[data-reset-sub]');
+        if (resetBtn) {
+          e.stopPropagation();
+          var sid = resetBtn.getAttribute('data-reset-sub'), tk = activeTab;
+          var sub = SUBJECTS.find(function (x) { return x.id === sid; });
+          if (sub && state[tk] && state[tk][sid]) {
+            var backup = JSON.parse(JSON.stringify(state[tk][sid]));
+            sub.items.forEach(function (it) { state[tk][sid][it.k] = ''; });
+            simData = JSON.parse(JSON.stringify(state)); persist(); renderTermView(tk);
+            showToast('Notes de ' + sub.name + ' esborrades.', function () {
+              state[tk][sid] = backup; simData = JSON.parse(JSON.stringify(state)); persist();
+              if (activeTab === tk) renderTermView(tk); else updateHeaderBadges();
+            });
+          }
+          return;
+        }
+        var bulk = e.target.closest('[data-bulk]');
+        if (bulk) {
+          var isCol = bulk.getAttribute('data-bulk') === 'collapse';
+          var scope = bulk.getAttribute('data-scope');
+          var box = scope === 'term' ? document.getElementById('view-term') : document.getElementById('view-stats');
+          if (!state.settings.collapsed) state.settings.collapsed = {};
+          box.querySelectorAll('[data-acc]').forEach(function (el) { el.classList.toggle('collapsed', isCol); state.settings.collapsed[el.getAttribute('data-acc')] = isCol; });
+          persist(); return;
+        }
+        var loadSc = e.target.closest('[data-load-sc]');
+        if (loadSc) {
+          var k = loadSc.getAttribute('data-load-sc');
+          if (state.scenarios[k]) { simData = JSON.parse(JSON.stringify(state.scenarios[k])); renderWhatIfView(); showToast('Escenari ' + k + ' carregat.'); }
+          return;
+        }
+        var head = e.target.closest('[data-toggle-acc]');
+        if (head && !e.target.closest('button, select, input, .seg-group')) {
+          var key = head.getAttribute('data-toggle-acc'), acc = head.closest('.acc');
+          if (acc) {
+            var nowCol = !acc.classList.contains('collapsed');
+            acc.classList.toggle('collapsed', nowCol);
+            if (!state.settings.collapsed) state.settings.collapsed = {};
+            state.settings.collapsed[key] = nowCol; persist();
+          }
+        }
+      });
+
+      document.getElementById('subjects-grid').addEventListener('input', function (e) {
+        var t = e.target;
+        if (t.hasAttribute('data-item') && t.hasAttribute('data-term')) {
+          var tk = t.getAttribute('data-term'), sid = t.getAttribute('data-sub'), ik = t.getAttribute('data-item');
+          var p = parseNum(t.value);
+          t.classList.toggle('input-invalid', !p.valid);
+          applyTierClass(t, p.val, false);
+          state[tk][sid][ik] = p.val !== null ? String(t.value).trim() : '';
+          simData = JSON.parse(JSON.stringify(state));
+          persist();
+          patchTermOutputs(tk);
+        }
+      });
+
+      document.getElementById('st-proj-target').addEventListener('input', function () { renderStat16Proj(computeModel(state)); });
+
+      // What if...
+      document.getElementById('wi-tbody').addEventListener('input', function (e) {
+        if (e.target.hasAttribute('data-sim')) {
+          var parts = e.target.getAttribute('data-sim').split(':'), sid = parts[0], tk = parts[1];
+          var val = parseNum(e.target.value).val;
+          applyTierClass(e.target, val, false);
+          var sub = SUBJECTS.find(function (x) { return x.id === sid; });
+          sub.items.forEach(function (it) { if (it.w > 0) simData[tk][sid][it.k] = val !== null ? fmt(val, 2) : ''; });
+          var mR = computeModel(state), mS = computeModel(simData), r = mS.bySub[sid];
+          document.getElementById('wi-ex-' + sid).textContent = sub.type === 'manual' ? '—' : fmt(r.examAvg);
+          document.getElementById('wi-at-' + sid).textContent = fmt(r.attAvg);
+          document.getElementById('wi-fn-' + sid).innerHTML = '<span class="badge ' + getGradeTier(mR.bySub[sid].finalAvg).cls + '">' + fmt(mR.bySub[sid].finalAvg) + '</span> &rarr; <span class="badge ' + getGradeTier(r.finalAvg).cls + '"><strong>' + fmt(r.finalAvg) + '</strong></span>';
+          updateWhatIfSummary(); updateWhatIfGoal();
+        }
+      });
+      document.getElementById('btn-sim-reset').addEventListener('click', function () { simData = JSON.parse(JSON.stringify(state)); renderWhatIfView(); showToast('Simulador restablert des de notes reals.'); });
+      document.querySelectorAll('[data-save-sc]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var k = b.getAttribute('data-save-sc');
+          state.scenarios[k] = JSON.parse(JSON.stringify(simData)); persist(); renderWhatIfScenarios(); showToast('Escenari ' + k + ' desat.');
+        });
+      });
+      document.getElementById('wi-goal-sub').addEventListener('change', updateWhatIfGoal);
+      document.getElementById('wi-goal-target').addEventListener('input', updateWhatIfGoal);
+
+      // Sync
+      document.getElementById('btn-restore-preset').addEventListener('click', function () {
+        var res = normalizeState(USER_PRESET_DATA);
+        applySyncedState(res.data, res.count, 'Notes del T1 restaurades', 'sync-fb', 'S\'han restaurat les teves ' + res.count + ' notes del T1.');
+      });
+      document.getElementById('btn-load-preset-ta').addEventListener('click', function () {
+        document.getElementById('json-ta').value = JSON.stringify(USER_PRESET_DATA, null, 2);
+        var fb = document.getElementById('sync-fb'); fb.textContent = 'JSON base carregat al quadre.'; fb.className = 'feedback tier-not'; fb.classList.remove('hidden');
+      });
+      document.getElementById('btn-exp-json').addEventListener('click', function () {
+        var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'gestor_notes_copia.json'; a.click();
+        showToast('Fitxer .json descarregat.');
+      });
+      document.getElementById('btn-copy-json').addEventListener('click', function () {
+        var txt = JSON.stringify(state, null, 2); document.getElementById('json-ta').value = txt;
+        copyText(txt, function () { showToast('JSON copiat al porta-retalls.'); });
+      });
+
+      var dropZone = document.getElementById('json-drop'), fileImp = document.getElementById('file-imp');
+      dropZone.addEventListener('click', function () { fileImp.click(); });
+      dropZone.addEventListener('dragover', function (e) { e.preventDefault(); dropZone.classList.add('drag-over'); });
+      dropZone.addEventListener('dragleave', function () { dropZone.classList.remove('drag-over'); });
+      dropZone.addEventListener('drop', function (e) {
+        e.preventDefault(); dropZone.classList.remove('drag-over');
+        var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (!f) return;
+        var r = new FileReader();
+        r.onload = function () {
+          try { var res = normalizeState(extractAndParseJson(String(r.result))); applySyncedState(res.data, res.count, 'Fitxer .json importat', 'sync-fb'); }
+          catch (err) { var fb = document.getElementById('sync-fb'); fb.textContent = 'Fitxer JSON invàlid.'; fb.className = 'feedback tier-sus'; fb.classList.remove('hidden'); }
+        };
+        r.readAsText(f);
+      });
+      fileImp.addEventListener('change', function (e) {
+        var f = e.target.files[0]; if (!f) return;
+        var r = new FileReader();
+        r.onload = function () {
+          try { var res = normalizeState(extractAndParseJson(String(r.result))); applySyncedState(res.data, res.count, 'Fitxer .json importat', 'sync-fb'); }
+          catch (err) { var fb = document.getElementById('sync-fb'); fb.textContent = 'Fitxer JSON invàlid.'; fb.className = 'feedback tier-sus'; fb.classList.remove('hidden'); }
+          e.target.value = '';
+        };
+        r.readAsText(f);
+      });
+
+      document.getElementById('btn-apply-json').addEventListener('click', function () {
+        try { var res = normalizeState(extractAndParseJson(document.getElementById('json-ta').value)); applySyncedState(res.data, res.count, 'Dades importades', 'sync-fb'); }
+        catch (err) { var fb = document.getElementById('sync-fb'); fb.textContent = 'JSON invàlid.'; fb.className = 'feedback tier-sus'; fb.classList.remove('hidden'); }
+      });
+      document.getElementById('btn-merge-json').addEventListener('click', function () {
+        try { var res = mergeState(state, extractAndParseJson(document.getElementById('json-ta').value)); applySyncedState(res.data, res.count, 'Notes combinades', 'sync-fb'); }
+        catch (err) { var fb = document.getElementById('sync-fb'); fb.textContent = 'JSON invàlid.'; fb.className = 'feedback tier-sus'; fb.classList.remove('hidden'); }
+      });
+      document.getElementById('btn-reset-all').addEventListener('click', function () {
+        openConfirm('Esborrar totes les notes', 'Això esborrarà totes les notes guardades. Podràs desfer-ho just després.', function () {
+          applySyncedState(createEmptyData(), 0, 'Totes les notes esborrades', 'sync-fb', 'Tot ha quedat net.');
+        });
+      });
+
+      // Google Sheets
+      document.getElementById('btn-gs-save').addEventListener('click', function () {
+        try { localStorage.setItem(GS_KEY, document.getElementById('gs-url').value.trim()); } catch (e) {}
+        showToast('URL de Google Apps Script desada.');
+      });
+      document.getElementById('btn-gs-push').addEventListener('click', function () {
+        var url = document.getElementById('gs-url').value.trim(), fb = document.getElementById('gs-fb');
+        if (!url) { fb.textContent = 'Introdueix la URL /exec.'; fb.className = 'feedback tier-sus'; fb.classList.remove('hidden'); return; }
+        fetch(url, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'save', payload: state }) })
+          .then(function () { fb.textContent = 'Pujat correctament!'; fb.className = 'feedback tier-exc'; fb.classList.remove('hidden'); })
+          .catch(function () { fb.textContent = 'Error de connexió o CORS.'; fb.className = 'feedback tier-sus'; fb.classList.remove('hidden'); });
+      });
+      document.getElementById('btn-gs-pull').addEventListener('click', function () {
+        var url = document.getElementById('gs-url').value.trim(), fb = document.getElementById('gs-fb');
+        if (!url) { fb.textContent = 'Introdueix la URL /exec.'; fb.className = 'feedback tier-sus'; fb.classList.remove('hidden'); return; }
+        fetch(url).then(function (r) { return r.json(); }).then(function (res) {
+          var norm = normalizeState(res && res.payload ? res.payload : res);
+          applySyncedState(norm.data, norm.count, 'Dades baixades del núvol', 'gs-fb');
+        }).catch(function () { fb.textContent = 'Error de connexió o CORS.'; fb.className = 'feedback tier-sus'; fb.classList.remove('hidden'); });
+      });
+
+      document.getElementById('conf-cancel').addEventListener('click', function () { document.getElementById('modal-conf').classList.add('hidden'); confCb = null; });
+      document.getElementById('conf-ok').addEventListener('click', function () { var f = confCb; document.getElementById('modal-conf').classList.add('hidden'); confCb = null; if (f) f(); });
+    }
+
+    function init() {
+      if (storageBlocked) document.getElementById('storage-banner').classList.remove('hidden');
+      try { var u = localStorage.getItem(GS_KEY); if (u) document.getElementById('gs-url').value = u; } catch (e) {}
+      applyTheme();
+      applyBulletin();
+      bindEvents();
+      switchTab('t1');
+      if (loadedPresetOnStart) showToast('42 notes del T1 sincronitzades!');
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+  </script>
+</body>
+</html>
